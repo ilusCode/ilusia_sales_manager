@@ -7,7 +7,7 @@ import { createBackups } from './backups.mjs';
 import { createDatabase, InvalidData } from './database.mjs';
 import { createDataApi, DataApiUnavailable } from './data-api.mjs';
 import { createFilesApi, FilesApiUnavailable } from './files-api.mjs';
-import { can, canSave, permissionsOf } from './permissions.mjs';
+import { can, canChangeProducts, canSave, permissionsOf, readableData } from './permissions.mjs';
 import { serveFile } from './static.mjs';
 import { createUsers, stampHistory, UserError } from './users.mjs';
 
@@ -153,13 +153,29 @@ export function startServer({
       await closeEndedTabs(id);
     },
 
-    'GET /api/data': async (_, response) => send(response, 200, await database.read()),
+    'GET /api/data': async (_, response, __, session) => {
+      const { revision, data } = await database.read();
+      send(response, 200, { revision, data: readableData(permissionsOf(session.user), data) });
+    },
 
     'POST /api/changes': async (request, response, _, session) => {
       requireType(request, ['application/json']);
       const body = parseBody(await readBody(request, 15 * MEGABYTE));
-      if (!canSave(permissionsOf(session.user), body.changes))
-        return send(response, 403, NOT_ALLOWED);
+      const permissions = permissionsOf(session.user);
+      if (!canSave(permissions, body.changes)) return send(response, 403, NOT_ALLOWED);
+      // Who sells changes only the stock of the products; it is checked against the stored ones,
+      // read at the revision the app had. Older data in the app is a conflict, as in any save, so
+      // the app reads it again and retries; a save made after the check changes the revision, so
+      // this one is refused too.
+      const saved = body.changes?.products?.save;
+      if (Array.isArray(saved) && !can(permissions, 'inventory', 'edit')) {
+        const keys = saved.map((doc) => doc?.id);
+        const { revision, documents } = await database.documents('products', keys);
+        if (body.revision !== revision) return send(response, 409, { error: 'The data changed.' });
+        if (!canChangeProducts(permissions, saved, documents)) {
+          return send(response, 403, NOT_ALLOWED);
+        }
+      }
       const changes = stampHistory(
         body.changes,
         session.user,

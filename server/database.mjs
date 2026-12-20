@@ -111,6 +111,21 @@ export function createDatabase(
       return new Set(found.map((e) => e._id));
     },
 
+    /**
+     * The documents of `name` with those keys, as the app has them, once any save left halfway is
+     * finished, with the revision they were read at.
+     */
+    documents: (name, keys) =>
+      enqueue(async () => {
+        const revision = await prepare();
+        const wanted = Array.isArray(keys) ? keys.filter((k) => typeof k === 'string') : [];
+        if (!Object.hasOwn(COLLECTIONS, name) || !wanted.length) return { revision, documents: [] };
+        const documents = await collection(name)
+          .find({ _id: { $in: wanted } }, { projection: { _id: 0, order: 0 } })
+          .toArray();
+        return { revision, documents };
+      }),
+
     revision: () => enqueue(prepare),
 
     /** Everything stored, in the order it was added. */

@@ -32,6 +32,8 @@ export class Migration {
   private readonly notifications = inject(NotificationsService);
 
   async run(): Promise<void> {
+    // Only who receives all the data can tell whether the database is still empty.
+    if (!this.store.hasAll()) return;
     const localData = readLocalData();
     if (!localData) {
       await this.store.save(() => {

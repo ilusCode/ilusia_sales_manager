@@ -139,7 +139,9 @@ The commands use `kiri`, the server's container engine; `docker` works the same.
 
    It uses the same `infisical.env` key and the server's network, and listens only on
    `127.0.0.1:4340`. It writes the data in the same collections and format as the app, so nothing
-   moves, and the backups API keeps working on it.
+   moves, and the backups API keeps working on it. Since the app's version that sends each
+   employee only the data of their sections, it needs version 1.2.0 or later of it, which applies
+   those rules; update it first: `cd ~/ilusia/data-api && git pull && ./scripts/up-server.sh`.
 
 9. **The first administrator.** Nobody can sign in until it exists. It asks for the name, the user
    and the password twice, which is not shown:

@@ -149,7 +149,8 @@ All routes are in [server.mjs](../server/server.mjs).
 Every route except `login`, `logout` and `session` needs a signed-in user, or answers `401`; the
 ones for administrators answer `403` to an employee. Saving changes, the backups and uploading
 photos also answer `403` with `{ code: 'not-allowed' }` when the user's permissions do not allow
-them. See [Users and sessions](#users-and-sessions).
+them, and `GET /api/data` sends only the collections of the sections the user may see. See
+[Users and sessions](#users-and-sessions).
 
 **Photos:** with `FILES_API_URL` (in `local.env` for `npm start`), both `/api/files` routes are
 forwarded to that address, the files API (ilusia-files-api, in Python), by
@@ -269,21 +270,37 @@ sequenceDiagram
   and `view`; for the backups `edit` is making them. They are saved in the user's document as
   `permissions` and sent with the user, always complete: an administrator, or a user without them
   saved, gets every section at its highest level, and a user whose saved ones are not valid, such
-  as an unknown section or level, gets every section at `none`. The service reads them from the user at every
-  request, so a change applies at once:
+  as an unknown section or level, gets every section at `none`. The service reads them from the
+  user at every request, so a change applies at once:
   - `POST /api/changes` needs `edit` in a section that changes each collection the save touches.
     `WRITERS` lists them: `products` for `inventory`, `sales` and `orders` (a sale takes the stock,
     a delivered order makes its sale), `sales` for `sales` and `orders`, `expenses` and `cashCuts`
     for `cash`, and so on; `history` for any of them. It is checked before the data API too.
+  - No save deletes a sale or an order, not even an administrator's: they are canceled instead.
+    Only who has `edit` in `inventory` deletes products or changes the order they are shown in.
+  - Who may change the products only through `sales` or `orders` changes only their `stock` (and
+    `updatedAt`), and only of products that exist: `canChangeProducts` compares each product the
+    save keeps with the stored one, so a hand-made request cannot change a price, a cost or a
+    name. They are read at the revision the app had: if it is not the current one, the save
+    answers `409` first, as any save with older data, so the app reads the data again and
+    retries; a save made after the check changes the revision, so this one is refused too. With
+    the data API, it is the API that compares them: this service only applies `canSave`.
   - `GET /api/backups` needs `view` in `backups`, `POST /api/backups` `edit`, and
     `POST /api/files` `edit` in `inventory`. Restoring stays for administrators.
-  - Reading the data is not limited: the screens need all of it, as the sale screen needs the
-    products and the customers.
+  - `GET /api/data` sends only the collections the user receives: `READERS` lists, for each one,
+    the sections that show it or need it for their work, such as the sale screen needing the
+    products and the customers, the inventory and the discounts the history (to never repeat a
+    product's or a discount's code), or the inventory the orders (the products set aside). A user
+    receives a collection with `view` in any of them. With the data API, it is the API that
+    filters it, the same way, from its version 1.2.0.
 
   In the app, [access.ts](../src/app/users/access.ts) has the `Access` service, the `allowed()`
   route guard (each section needs `view`, its new and edit pages `edit`; anyone else goes to the
   home page) and the `*appCan` directive that shows a button only with `edit`. A `403` with
-  `not-allowed` reads the session again, so the screens follow a change made meanwhile.
+  `not-allowed` reads the session again, so the screens follow a change made meanwhile. The
+  `Store` shows a collection it did not receive as empty, and `has()` tells it apart from one that
+  is empty: the browser's old data is moved only by who receives everything, and a purchase paid
+  with cash is canceled only by who receives the expenses, to take its expense out of the cash.
 
   **The same rules in four places.** The service ([permissions.mjs](../server/permissions.mjs)),
   the screens ([permissions.ts](../src/app/users/permissions.ts)) and both Python APIs
@@ -292,8 +309,9 @@ sequenceDiagram
   - [permissions-copies.test.mjs](../server/permissions-copies.test.mjs), in
     `npm run test:server`, compares the screens' sections, levels and `can` with the service's.
   - [check-permissions.mjs](../scripts/check-permissions.mjs) (`npm run check:permissions`) runs
-    each API's rules with Python on about 1,900 cases (every section and level, every collection a
-    save may touch, and odd values) and lists every answer that differs from the service's. It
+    each API's rules with Python on about 2,450 cases (every section and level, every collection a
+    save may touch or delete from, the collections each user receives, products changed as a sale
+    does or otherwise, and odd values) and lists every answer that differs from the service's. It
     only reads `permissions.py`, without the rest of the API. The `Permissions` workflow
     ([permissions.yml](../.github/workflows/permissions.yml)) runs it with the APIs' default
     branches on every push and pull request, every Monday and by hand, since a change in an API

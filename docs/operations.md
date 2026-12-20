@@ -267,5 +267,4 @@ the container: see [Running it on the server](deployment.md).
 - Used from the store's computer or from the server, in the Tailscale network. Outside it, the
   service rejects requests addressed to other domains.
 - Two roles: administrator and employee, and for each employee what they may see or change in each
-  section. They do not limit reading the data: whoever signs in receives all of it, as the screens
-  need it.
+  section. Each one receives only the data of the sections they may see.

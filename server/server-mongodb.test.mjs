@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { createDatabase } from './database.mjs';
+import { SECTIONS } from './permissions.mjs';
 import { startServer } from './server.mjs';
 import { freePort, json, memoryClient, openNotices as notices } from './testing.mjs';
 import { createUsers } from './users.mjs';
@@ -218,6 +219,42 @@ test('refuses what the permissions do not allow', async () => {
     assert.equal(answer.body.code, 'not-allowed');
   }
   assert.equal((await database.read()).revision, 0);
+});
+
+test('sends each employee only their sections, and lets a seller change only the stock', async () => {
+  const admin = await signIn();
+  const mug = { id: 'mug', name: 'Mug', price: 100, stock: 5 };
+  await call(admin, '/api/changes', {
+    revision: 0,
+    changes: {
+      products: { save: [mug], remove: [] },
+      expenses: { save: [{ id: 'e1', amount: 10 }], remove: [] },
+    },
+  });
+  await employee({
+    ...Object.fromEntries(Object.keys(SECTIONS).map((s) => [s, 'none'])),
+    sales: 'edit',
+  });
+  const seller = await signIn('luis');
+  const { data } = (await call(seller, '/api/data')).body;
+  assert.deepEqual(data.products, [mug]);
+  assert.equal(data.expenses, undefined);
+  assert.equal(data.sales.length, 0);
+  assert.equal((await call(admin, '/api/data')).body.data.expenses.length, 1);
+
+  const save = (revision, changes) => call(seller, '/api/changes', { revision, changes });
+  const products = (doc) => ({ products: { save: [doc], remove: [] } });
+  assert.equal((await save(1, products({ ...mug, price: 1 }))).status, 403);
+  assert.equal((await save(1, products({ id: 'new', name: 'New', stock: 1 }))).status, 403);
+  assert.equal((await save(1, products({ ...mug, stock: 4 }))).status, 200);
+  const sale = { sales: { save: [], remove: ['s1'] } };
+  assert.equal((await save(2, sale)).status, 403);
+  assert.equal((await database.read()).data.products[0].stock, 4);
+  // A seller with older data reads it again and retries, and can never put an old price back.
+  await call(admin, '/api/changes', { revision: 2, changes: products({ ...mug, price: 200 }) });
+  assert.equal((await save(2, products({ ...mug, stock: 3 }))).status, 409);
+  assert.equal((await save(3, products({ ...mug, stock: 3 }))).status, 403);
+  assert.equal((await database.read()).data.products[0].price, 200);
 });
 
 test('keeps the photos, for who is signed in', async () => {

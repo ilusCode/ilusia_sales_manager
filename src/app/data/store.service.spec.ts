@@ -99,6 +99,20 @@ describe('Store', () => {
     await vi.waitFor(() => expect(cart.customer()?.name).toBe('Ana María'));
   });
 
+  it('shows empty the lists it did not receive, and knows which ones they are', async () => {
+    api.data.expenses = [{ id: 'e1' } as never];
+    api.hidden = ['expenses', 'cashCuts'];
+    await open(api);
+    const store = TestBed.inject(Store);
+    expect(store.list('expenses')()).toEqual([]);
+    expect(store.has('expenses')).toBe(false);
+    expect(store.has('products')).toBe(true);
+    expect(store.hasAll()).toBe(false);
+    api.hidden = [];
+    await open(api);
+    expect(TestBed.inject(Store).hasAll()).toBe(true);
+  });
+
   it('changes are only made while saving', () => {
     expect(() => TestBed.inject(Store).put('customers', [])).toThrow();
   });

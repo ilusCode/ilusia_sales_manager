@@ -137,6 +137,16 @@ test('knows which history entries already exist', async () => {
   assert.equal((await database.existingHistory(undefined)).size, 0);
 });
 
+test('gives the stored documents with those keys, as the app has them', async () => {
+  await database.save(0, { products: save({ id: 'a', stock: 1 }, { id: 'b', stock: 2 }) });
+  assert.deepEqual(await database.documents('products', ['b', 'c', 5]), {
+    revision: 1,
+    documents: [{ id: 'b', stock: 2 }],
+  });
+  assert.deepEqual(await database.documents('products', []), { revision: 1, documents: [] });
+  assert.deepEqual((await database.documents('users', ['a'])).documents, []);
+});
+
 test('goes back to how it was in a backup, in the same order', async () => {
   await database.save(0, {
     products: save({ id: 'a', name: 'A' }, { id: 'b', name: 'B' }, { id: 'c', name: 'C' }),

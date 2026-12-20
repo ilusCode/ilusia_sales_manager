@@ -1,6 +1,7 @@
 import { formatCurrency } from '@angular/common';
 import { computed, inject, Injectable, LOCALE_ID } from '@angular/core';
 import { CashService } from '../cash/cash.service';
+import { NotAllowed } from '../data/api';
 import { Store } from '../data/store.service';
 import { InventoryService } from '../inventory/inventory.service';
 import { NotificationsService } from '../notifications/notifications.service';
@@ -83,6 +84,10 @@ export class PurchasesService {
       const purchase = this.get(id);
       if (!purchase || purchase.canceledAt) return undefined;
       if (this.missing(purchase).length) throw new Error('Some products were already sold.');
+      // Its expense can only be taken out of the cash by who receives the expenses.
+      if (purchase.expenseId && !this.store.has('expenses')) {
+        throw new NotAllowed(true);
+      }
       this.inventory.undoReceived(`${purchase.folio}, ${purchase.supplier}`, purchase.lines);
       if (purchase.expenseId) this.cash.dropExpense(purchase.expenseId);
       const canceledAt = new Date().toISOString();

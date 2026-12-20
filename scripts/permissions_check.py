@@ -32,11 +32,13 @@ def main():
     checked = get("checked_permissions")
     takes_current = checked is not None and len(inspect.signature(checked).parameters) > 1
     permissions_of, can, can_save = get("permissions_of"), get("can"), get("can_save")
+    readable, can_change_products = get("readable"), get("can_change_products")
     all_permissions = get("all_permissions")
 
     answers = {
         "SECTIONS": table(get("SECTIONS")),
         "WRITERS": table(get("WRITERS")),
+        "READERS": table(get("READERS")),
         "allPermissions": all_permissions() if all_permissions else None,
         "checkedPermissions": checked and [checked(value) for value in cases["values"]],
         "checkedPermissionsWithCurrent": (
@@ -47,6 +49,9 @@ def main():
         "permissionsOf": permissions_of and [permissions_of(user) for user in cases["users"]],
         "can": can and [can(p, section, level) for p, section, level in cases["can"]],
         "canSave": can_save and [can_save(p, changes) for p, changes in cases["canSave"]],
+        "readable": readable and [readable(p) for p in cases["readable"]],
+        "canChangeProducts": can_change_products
+        and [can_change_products(p, s, c) for p, s, c in cases["canChangeProducts"]],
     }
     json.dump(answers, sys.stdout)
 

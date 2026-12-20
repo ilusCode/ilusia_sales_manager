@@ -5,6 +5,21 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- **Each employee receives only the data of their sections.** The service sent all the store's
+  data to anyone signed in, even what their screens do not show. Now it sends each collection
+  only to who may see a section that uses it: for example, who only sees the inventory no longer
+  receives the customers, the expenses or the cash cuts, and who only sells no longer receives the
+  purchases, the expenses or the cash cuts. The data API does the same.
+- **Who sells changes only the stock of the products.** A sale takes the products it sells out of
+  the stock, so who may sell could change products; a hand-made request could change their
+  prices, costs or names, add them, delete them or reorder them. Now only who may change the
+  inventory does that; anyone else may only change how many are in stock, of products that exist.
+  A seller whose screen has older data gets it again and the sale is retried, as always.
+- **No one deletes a sale or an order.** The app cancels them instead, and the service now
+  refuses deleting them, for every user.
+
 ## [1.7.7] - 2026-12-18
 
 ### Security

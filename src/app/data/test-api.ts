@@ -5,7 +5,7 @@ import { Store } from './store.service';
 import { Api, Conflict, ConnectionError } from './api';
 import { User } from '../users/user';
 import { RELOAD } from '../reload';
-import { Changes, keyOf, COLLECTIONS, AppData, emptyData } from './data';
+import { AppData, Changes, Collection, COLLECTIONS, emptyData, keyOf } from './data';
 
 type Doc = AppData[keyof AppData][number];
 
@@ -31,9 +31,15 @@ export class TestApi {
     return this.user() ?? null;
   }
 
+  /** The collections the service does not send, as to who may not see their sections. */
+  hidden: Collection[] = [];
+
   async read() {
     if (this.offline) throw new ConnectionError();
-    return structuredClone({ revision: this.revision, data: this.data });
+    const data = Object.fromEntries(
+      Object.entries(this.data).filter(([name]) => !this.hidden.includes(name as Collection)),
+    ) as AppData;
+    return structuredClone({ revision: this.revision, data });
   }
 
   async save(revision: number, changes: Changes): Promise<number> {

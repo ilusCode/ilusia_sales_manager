@@ -64,6 +64,11 @@ active, with «(tú)» (you) next to oneself.
   when reloaded, or the first time something is refused («No tienes permiso para…»). The day
   summary on the home page only shows the cards of the sections they may see, and only who may
   change «Caja» closes the days, and «Descuentos», gives the discounts their codes.
+  Each employee receives only the data of the sections they may see: who only sees «Inventario»
+  does not receive the customers or the cash, and who only sells does not receive the purchases or
+  the cash. Who sells without «Modificar» in «Inventario» only changes how many products are in
+  stock, never their prices or names. No one deletes a sale or an order; they are canceled. A
+  purchase paid with cash can only be canceled by who may change «Caja».
 - **Turn off / on:** a user turned off cannot sign in, and is signed out at once. Their changes
   stay in the history.
 - Nobody can turn themselves off or change their own role, and the last active administrator

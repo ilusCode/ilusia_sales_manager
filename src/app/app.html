@@ -1,6 +1,11 @@
-@if (user() === null) {
+@if (!user()) {
+  <!-- Until it is known who is signed in, nothing of the app is shown: only the sign-in screen. -->
   <main>
-    <app-login (signedIn)="open()" />
+    @if (user() === undefined && status() === 'loading') {
+      <p role="status">Cargando…</p>
+    } @else {
+      <app-login (signedIn)="open()" />
+    }
   </main>
 } @else {
   <header #header>

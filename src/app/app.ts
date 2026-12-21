@@ -225,7 +225,8 @@ export class App implements OnInit {
       this.cash.start();
       this.status.set('ready');
     } catch {
-      if (this.user() !== null) this.status.set('offline');
+      // Without knowing who it is, the sign-in screen is shown; it says if there is no connection.
+      this.status.set('offline');
     }
   }
 
@@ -233,8 +234,15 @@ export class App implements OnInit {
   private resume(): void {
     if (document.visibilityState !== 'visible') return;
     this.clock.refresh();
-    if (this.status() === 'offline') void this.open();
+    if (this.status() === 'offline' && this.user()) void this.open();
+    // On the sign-in screen, without losing what is being written: only if the session is back.
+    else if (this.status() === 'offline') void this.reopenSession();
     else if (this.status() === 'ready') this.api.reconnect();
+  }
+
+  /** Opens the app if the session that could not be checked is still there. */
+  private async reopenSession(): Promise<void> {
+    if (await this.api.session().catch(() => null)) await this.open();
   }
 
   /** Opens the app again, only if the service answers: without it, the page would be left blank. */

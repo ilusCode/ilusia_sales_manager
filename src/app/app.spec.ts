@@ -91,6 +91,59 @@ describe('App', () => {
     expect(screen.text()).not.toContain('Sin conexión con la base de datos');
   });
 
+  it('asks to sign in, without showing the app, when the session cannot be checked', async () => {
+    api.user.set(undefined);
+    api.offline = true;
+    const screen = await TestScreen.open(App);
+    expect(screen.element.querySelector('nav')).toBeNull();
+    expect(screen.text()).not.toContain('Sin conexión con la base de datos');
+    expect(screen.element.querySelector('#username')).not.toBeNull();
+    await screen.write('#username', 'ana');
+    await screen.write('#password', 'secret');
+    api.failure = new ConnectionError();
+    await screen.press('Entrar');
+    expect(screen.errors()[0]).toContain('No hay conexión con el servicio');
+  });
+
+  it('shows only «Cargando…», not the menu, while it checks who is signed in', async () => {
+    api.user.set(undefined);
+    let answer!: (user: User | null) => void;
+    vi.spyOn(api, 'session').mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    const screen = await TestScreen.open(App);
+    expect(screen.element.querySelector('nav')).toBeNull();
+    expect(screen.text('[role=status]')).toBe('Cargando…');
+    answer(null);
+    await screen.settle();
+    vi.restoreAllMocks();
+  });
+
+  it('keeps what was written on the sign-in screen, on coming back without a connection', async () => {
+    api.user.set(undefined);
+    api.offline = true;
+    const screen = await TestScreen.open(App);
+    await screen.write('#username', 'ana');
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    await screen.settle();
+    vi.restoreAllMocks();
+    expect(screen.field('#username').value).toBe('ana');
+    expect(screen.element.querySelector('nav')).toBeNull();
+  });
+
+  it('opens by itself, on coming back, if the session that could not be checked is there', async () => {
+    const ana = api.user();
+    api.user.set(undefined);
+    api.offline = true;
+    const screen = await TestScreen.open(App);
+    api.offline = false;
+    api.user.set(ana);
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    await screen.settle();
+    vi.restoreAllMocks();
+    expect(screen.text('nav')).toContain('Inventario');
+  });
+
   it('refreshes the page with its button, only with a connection', async () => {
     const screen = await TestScreen.open(App);
     api.offline = true;

@@ -83,7 +83,7 @@ network, and `npm start` serves plain HTTP, so the session would travel unencryp
 server, Tailscale serves it over HTTPS.
 
 > `npm start` starts the service and the screens. `ng serve` only starts the screens, and the app
-> shows «Sin conexión con la base de datos» (no connection to the database).
+> shows only the sign-in screen, which says «No hay conexión con el servicio» on trying to sign in.
 
 ### Photos through the files API
 
@@ -189,7 +189,9 @@ flowchart TD
   C --> E["Backups every 10 minutes"]
   C --> F["ng serve on localhost:4200"]
   F --> G(["Open the browser"])
-  G --> H{"Does the database<br/>respond?"}
+  G --> S{"Can the service say<br/>who is signed in?"}
+  S -- No --> T["Sign-in screen; on trying to enter,<br/>«No hay conexión con el servicio»"]
+  S -- Yes --> H{"Does the database<br/>respond?"}
   H -- No --> I["«Sin conexión con la base de datos»<br/>and a Retry button"]
   H -- Yes --> J["Loads the data, moves the browser's data<br/>and closes pending cash cuts"]
 ```
@@ -233,24 +235,25 @@ the container: see [Running it on the server](deployment.md).
 
 ## Common problems
 
-| Symptom                                                | What to check                                                                                |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| «Sin conexión con la base de datos»                    | That MongoDB is running and the app was started with `npm start`. Then «Reintentar» (retry). |
-| «Aún no hay usuarios» on the sign-in screen            | Create the first administrator: `npm run users -- add`.                                      |
-| Someone forgot their password                          | An administrator sets a new one in «Usuarios», or run `npm run users -- password <user>`.    |
-| «No se pudo entrar a Infisical con la llave de la app» | The reason follows. «Invalid credentials»: save the client ID and secret again (step 3).     |
-| «No se pudo leer Infisical con la llave de la app»     | «Not a member of this project»: add the identity to the project as Viewer (step 3).          |
-| «No se pudo leer la configuración de Infisical»        | The reason follows. Usually the session expired: run `infisical login` again (step 3).       |
-| None of the above, but nothing loads                   | That the Infisical server is on and this computer is connected to its network.               |
-| «Falta MONGODB_URI…»                                   | Add `MONGODB_URI` to Infisical (env dev), or to `config.env`.                                |
-| «No se pudo usar la API de fotos» in the console       | That the files API is running: `docker ps`, or start it with `./scripts/up.sh`.              |
-| «No se pudo usar la API de respaldos» in the console   | That the backups API is running: `docker ps`, or start it with `./scripts/up.sh`.            |
-| «No se pudo usar la API de inicio de sesión»           | That the sign-in API is running: `docker ps`, or start it with `./scripts/up.sh`.            |
-| «No se pudo usar la API de datos»                      | That the data API is running: `docker ps`, or start it with `./scripts/up.sh`.               |
-| «No se pudo hacer el respaldo» in the console          | The connection to MongoDB dropped. It is retried in the next cycle.                          |
-| The scanner does not add products                      | That the scanner ends with Enter and no text field is focused (or use the search field).     |
-| Labels print misaligned                                | When printing the PDF, choose **actual size (100%)**, without fitting to the page.           |
-| "The data changed" when saving                         | Another tab saved first. The app retries on its own; if it persists, reload the page.        |
+| Symptom                                                 | What to check                                                                                |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| «No hay conexión con el servicio» on the sign-in screen | That MongoDB is running and the app was started with `npm start`. Then try to enter again.   |
+| «Sin conexión con la base de datos», once signed in     | That MongoDB is running and the app was started with `npm start`. Then «Reintentar» (retry). |
+| «Aún no hay usuarios» on the sign-in screen             | Create the first administrator: `npm run users -- add`.                                      |
+| Someone forgot their password                           | An administrator sets a new one in «Usuarios», or run `npm run users -- password <user>`.    |
+| «No se pudo entrar a Infisical con la llave de la app»  | The reason follows. «Invalid credentials»: save the client ID and secret again (step 3).     |
+| «No se pudo leer Infisical con la llave de la app»      | «Not a member of this project»: add the identity to the project as Viewer (step 3).          |
+| «No se pudo leer la configuración de Infisical»         | The reason follows. Usually the session expired: run `infisical login` again (step 3).       |
+| None of the above, but nothing loads                    | That the Infisical server is on and this computer is connected to its network.               |
+| «Falta MONGODB_URI…»                                    | Add `MONGODB_URI` to Infisical (env dev), or to `config.env`.                                |
+| «No se pudo usar la API de fotos» in the console        | That the files API is running: `docker ps`, or start it with `./scripts/up.sh`.              |
+| «No se pudo usar la API de respaldos» in the console    | That the backups API is running: `docker ps`, or start it with `./scripts/up.sh`.            |
+| «No se pudo usar la API de inicio de sesión»            | That the sign-in API is running: `docker ps`, or start it with `./scripts/up.sh`.            |
+| «No se pudo usar la API de datos»                       | That the data API is running: `docker ps`, or start it with `./scripts/up.sh`.               |
+| «No se pudo hacer el respaldo» in the console           | The connection to MongoDB dropped. It is retried in the next cycle.                          |
+| The scanner does not add products                       | That the scanner ends with Enter and no text field is focused (or use the search field).     |
+| Labels print misaligned                                 | When printing the PDF, choose **actual size (100%)**, without fitting to the page.           |
+| "The data changed" when saving                          | Another tab saved first. The app retries on its own; if it persists, reload the page.        |
 
 ## Releasing a version
 

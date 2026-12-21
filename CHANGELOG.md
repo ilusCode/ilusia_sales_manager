@@ -5,6 +5,8 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-21
+
 ### Added
 
 - **«Mi perfil».** Clicking one's name at the top, or in «Más» on the phone, opens a window with
@@ -461,6 +463,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.10.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.10.0
 [1.9.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.9.0
 [1.8.1]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.1
 [1.8.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.0

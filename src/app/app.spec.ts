@@ -9,6 +9,7 @@ import { addCustomer, addProduct } from './data/test-data';
 import { TestScreen } from './data/test-screen';
 import { DiscountsService } from './discounts/discounts.service';
 import { OrdersService } from './orders/orders.service';
+import { PasswordPrompt } from './users/password-dialog';
 import { allPermissions, Permissions } from './users/permissions';
 import { User } from './users/user';
 
@@ -211,12 +212,18 @@ describe('App', () => {
     expect(screen.isOpen()).toBe(true);
   });
 
-  it('opens the profile from the name, and from it the password', async () => {
+  it('opens its password dialog when the profile asks for it', async () => {
     const screen = await TestScreen.open(App);
-    await screen.press('Ana Administrador');
-    expect(screen.text('dialog[open]')).toContain('Mi perfil');
-    await screen.press('Cambiar contraseña');
+    TestBed.inject(PasswordPrompt).open();
+    await screen.settle();
     expect(screen.text('dialog[open]')).toContain('Contraseña actual');
+  });
+
+  it('links the name to the profile, on the computer and in «Más»', async () => {
+    const screen = await TestScreen.open(App);
+    expect(screen.element.querySelector('a.who')?.getAttribute('href')).toBe('/profile');
+    await screen.press('Más');
+    expect(screen.element.querySelector('a.sheet-user')?.getAttribute('href')).toBe('/profile');
   });
 
   it('counts on its section the orders to take care of', async () => {
@@ -296,6 +303,7 @@ describe('the routes', () => {
       ['/backups', 'Respaldos'],
       ['/users', 'Usuarios'],
       ['/users/new', 'Nuevo usuario'],
+      ['/profile', 'Mi perfil'],
     ]) {
       await harness.navigateByUrl(url);
       harness.detectChanges();

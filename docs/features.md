@@ -7,10 +7,10 @@ The top menu has: Ventas (sales), Pedidos (orders), Inventario (inventory), Clie
 Descuentos (discounts), Caja (cash), Reportes (reports), Historial (history) and Respaldos (backups), and
 for administrators Usuarios (users). The bell on the right gathers the alerts. Next to it are the
 name and role of who is signed in, a key to change one's own password and a button to sign out.
-Clicking the name opens «Mi perfil»: the name, the user, the role and the sections they may reach,
+Clicking the name opens «Mi perfil», its own page at `/profile`: the name, the user, the role and the sections they may reach,
 each with what they may do in it (an employee sees only those; an administrator, that they may do
 everything), with a button to change the password. On the phone the name
-is in «Más» and opens the same window. A
+is in «Más» and opens the same page. A
 small line at the bottom of every screen shows the version of the app, once signed in. The top bar
 with the menu always stays at the top of the screen while the page scrolls, on a computer and on a
 phone. Going to another screen, the page fades quickly from one to the other while the bars stay

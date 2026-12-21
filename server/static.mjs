@@ -1,4 +1,5 @@
 /** Serves the built app: its files, and `index.html` for any of its screens. */
+import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
@@ -42,6 +43,29 @@ export async function findFile(folder, pathname) {
   return extname(path) ? undefined : join(root, 'index.html');
 }
 
+/**
+ * What a page may load: only from the service itself, besides the photos chosen before uploading
+ * (`blob:`) and the styles' small drawings (`data:`). Its inline scripts run only if they are the
+ * ones the build wrote, by their hash, so a script slipped into the page does not run. Styles may
+ * be inline, as Angular adds each screen's styles to the page.
+ */
+export function contentSecurityPolicy(html) {
+  const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
+    .filter(([tag, code]) => code.trim() !== '' && !/\ssrc=/.test(tag.slice(0, tag.indexOf('>'))))
+    .map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`);
+  return [
+    "default-src 'self'",
+    ["script-src 'self'", ...inline].join(' '),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' blob: data:",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+}
+
 export async function serveFile(folder, pathname, request, response) {
   const file = await findFile(folder, pathname);
   if (!file) {
@@ -49,6 +73,9 @@ export async function serveFile(folder, pathname, request, response) {
     return response.end('Not found.');
   }
   const content = await readFile(file);
+  if (extname(file) === '.html') {
+    response.setHeader('Content-Security-Policy', contentSecurityPolicy(content.toString()));
+  }
   response.writeHead(200, {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Content-Length': content.length,

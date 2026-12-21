@@ -201,7 +201,9 @@ built app, without `ng serve`: see [Running it on the server](deployment.md).
 ### Service security
 
 - It only listens on `127.0.0.1`: other computers on the network cannot reach it directly. With
-  `npm start -- --host 0.0.0.0`, they reach it through `ng serve`, which forwards `/api`.
+  `npm start -- --host <Tailscale address>`, the devices of the Tailscale network reach it through
+  `ng serve`, which forwards `/api`. Not with `--host 0.0.0.0`: that opens it to the whole local
+  network, over plain HTTP.
 - It rejects requests addressed to any domain other than `localhost`, so another web page cannot
   use it through a domain pointing to this computer. Requests to an address, such as
   `192.168.1.20`, or to a Tailscale name under `ts.net` are served: they cannot come from such a
@@ -209,6 +211,15 @@ built app, without `ng serve`: see [Running it on the server](deployment.md).
 - It only accepts `application/json` or image types. Other pages cannot send those types without
   permission, and the service does not grant it.
 - It limits sizes: 15 MB per save and 10 MB per image.
+- The app's pages say what they may load (`Content-Security-Policy`, in
+  [static.mjs](../server/static.mjs)): scripts, styles, connections and fonts only from the
+  service itself, images also from `blob:` (photos before uploading) and `data:`, and no plugins,
+  forms to other sites or framing. The only inline script, the one the build adds to load the
+  styles, runs by its hash, worked out from `index.html` when it is served, so a new build needs
+  no change; any other inline script is blocked. Styles may be inline, as Angular adds each
+  screen's styles to the page. They also ask the browser to keep using HTTPS for the store's name
+  for a year (`Strict-Transport-Security`), not to be shown inside other pages, not to guess file
+  types and not to tell other sites where the person came from.
 - It checks the shape of the changes before saving them.
 - It needs a signed-in user for everything but signing in, and an administrator to manage users
   or restore backups (see [Users and sessions](#users-and-sessions)). Users and sessions are not

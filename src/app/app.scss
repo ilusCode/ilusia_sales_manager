@@ -100,14 +100,27 @@ app-bell {
   }
 }
 
+// Opens their profile.
 .who {
   display: grid;
   margin-right: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: right;
   white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgb(255 255 255 / 12%);
+  }
 }
 
 .role {
@@ -310,14 +323,22 @@ footer {
     display: none;
   }
 
-  .sheet-user {
+  // Who is signed in; it opens their profile.
+  .sheet .sheet-user {
     grid-column: 1 / -1;
+    gap: 0.1rem;
     margin: 0.25rem 0 -0.25rem;
     padding-top: 0.75rem;
     border-top: 1px solid var(--border);
+    border-radius: 0;
     color: var(--text-muted);
     font-size: 0.85rem;
     text-align: center;
+  }
+
+  .sheet-hint {
+    color: var(--accent);
+    font-size: 0.8rem;
   }
 }
 

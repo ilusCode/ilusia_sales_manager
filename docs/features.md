@@ -6,7 +6,10 @@ quoted as they appear, «like this», with the English meaning next to them.
 The top menu has: Ventas (sales), Pedidos (orders), Inventario (inventory), Clientes (customers),
 Descuentos (discounts), Caja (cash), Reportes (reports), Historial (history) and Respaldos (backups), and
 for administrators Usuarios (users). The bell on the right gathers the alerts. Next to it are the
-name and role of who is signed in, a key to change one's own password and a button to sign out. A
+name and role of who is signed in, a key to change one's own password and a button to sign out.
+Clicking the name opens «Mi perfil»: the name, the user, the role and what they may do in each
+section (an administrator, everything), with a button to change the password. On the phone the name
+is in «Más» and opens the same window. A
 small line at the bottom of every screen shows the version of the app, once signed in. The top bar
 with the menu always stays at the top of the screen while the page scrolls, on a computer and on a
 phone. Going to another screen, the page fades quickly from one to the other while the bars stay
@@ -16,7 +19,8 @@ of this moves on devices set to reduce motion.
 
 On a phone (screens up to 48rem wide) the menu moves to tabs at the bottom: Inicio (home), Ventas,
 Pedidos, Inventario and «Más» (more), which opens a sheet with the other sections and, under them,
-who is signed in with «Contraseña» (password) and «Salir» (sign out). Tables become
+who is signed in (touching the name opens «Mi perfil») with «Contraseña» (password) and «Salir»
+(sign out). Tables become
 cards, with each value under its column name, and dialogs open from the bottom of the screen.
 
 ### Keeping the app up to date
@@ -43,7 +47,8 @@ device waits 15 minutes before trying that user again; other devices are not aff
 If there are no users yet, the sign-in screen says so: the first administrator is created with
 `npm run users -- add` (see [Installation and operation](operations.md#users)).
 
-**Changing one's password:** the key next to the name, or «Contraseña» in the «Más» sheet. It asks
+**Changing one's password:** the key next to the name, «Cambiar contraseña» in «Mi perfil», or
+«Contraseña» in the «Más» sheet. It asks
 for the current password and the new one twice, and signs out the other devices.
 
 ## Users

@@ -35,10 +35,10 @@
     <app-bell />
     @if (user(); as u) {
       <div class="account">
-        <span class="who">
+        <button type="button" class="who" data-tooltip="Ver mi perfil" (click)="openProfile()">
           {{ u.name }}
           <span class="role">{{ roleName() }}</span>
-        </span>
+        </button>
         <button
           appIconButton
           icon="key"
@@ -78,7 +78,10 @@
         </a>
       }
       @if (user(); as u) {
-        <p class="sheet-user">{{ u.name }} · {{ roleName() }}</p>
+        <button type="button" class="sheet-user" (click)="openProfile()">
+          {{ u.name }} · {{ roleName() }}
+          <span class="sheet-hint">Ver mi perfil</span>
+        </button>
         <button type="button" (click)="changePassword()">
           <span class="tile" style="--tile: #5a6575"><app-icon name="key" /></span>
           Contraseña
@@ -122,6 +125,7 @@
 @if (user()) {
   <footer>Ilusia · versión {{ version }}</footer>
 }
+<app-profile-dialog (changePassword)="changePassword()" />
 <app-password-dialog />
 <app-notifications />
 <app-tooltip />

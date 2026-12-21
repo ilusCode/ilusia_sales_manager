@@ -28,11 +28,12 @@ describe('ProfileDialog', () => {
     expect(text).toContain('ana');
     expect(text).toContain('Administrador');
     expect(text).toContain('Todo, también administrar los usuarios');
+    expect(screen.texts('dialog .actions button')).toEqual(['Cambiar contraseña']);
     await screen.press('Cerrar');
     expect(screen.isOpen()).toBe(false);
   });
 
-  it('shows an employee what they may do in each section', async () => {
+  it('shows an employee only the sections they may reach', async () => {
     signIn({
       role: 'employee',
       permissions: { ...noPermissions(), sales: 'edit', inventory: 'view', backups: 'edit' },
@@ -45,9 +46,17 @@ describe('ProfileDialog', () => {
     expect(rows).toContain('Ventas Modificar');
     expect(rows).toContain('Inventario Ver');
     expect(rows).toContain('Respaldos Crear');
-    expect(rows).toContain('Caja Sin acceso');
-    expect(rows).toHaveLength(9);
+    expect(rows).toHaveLength(3);
+    expect(screen.text('dialog')).not.toContain('Caja');
+    expect(screen.text('dialog')).not.toContain('Sin acceso');
     expect(screen.text('dialog')).toContain('Empleado');
+  });
+
+  it('tells an employee without any section so', async () => {
+    signIn({ role: 'employee', permissions: noPermissions() });
+    const screen = await prepare();
+    expect(screen.element.querySelectorAll('.permissions div')).toHaveLength(0);
+    expect(screen.text('dialog')).toContain('Por ahora no tiene acceso a ninguna sección.');
   });
 
   it('closes and asks for the password dialog', async () => {

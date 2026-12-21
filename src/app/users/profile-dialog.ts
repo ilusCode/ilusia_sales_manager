@@ -32,20 +32,21 @@ import { ROLES } from './user';
         <h3 class="title">Qué puede hacer</h3>
         @if (u.role === 'admin') {
           <p class="note">Todo, también administrar los usuarios y restaurar los respaldos.</p>
-        } @else {
+        } @else if (permissions().length) {
           <dl class="permissions">
             @for (p of permissions(); track p.section) {
               <div>
                 <dt>{{ p.name }}</dt>
-                <dd [class.none]="p.level === 'none'">{{ p.levelName }}</dd>
+                <dd>{{ p.levelName }}</dd>
               </div>
             }
           </dl>
+        } @else {
+          <p class="note">Por ahora no tiene acceso a ninguna sección.</p>
         }
       }
       <div class="actions">
         <button class="button" type="button" (click)="askPassword()">Cambiar contraseña</button>
-        <button class="button secondary" type="button" (click)="dialog.close()">Cerrar</button>
       </div>
     </app-dialog>
   `,
@@ -78,10 +79,6 @@ import { ROLES } from './user';
       font-weight: 400;
     }
 
-    .none {
-      color: var(--text-muted);
-    }
-
     h3.title {
       font-size: 1rem;
     }
@@ -104,15 +101,16 @@ export class ProfileDialog {
     const role = this.user()?.role;
     return role ? ROLES[role] : '';
   });
-  /** Each section, in the order of the menu, with how far they may go in it. */
+  /** The sections they may reach, in the order of the menu, with how far they may go in each. */
   protected readonly permissions = computed(() => {
     const permissions = this.access.permissions();
-    return (Object.keys(SECTIONS) as Section[]).map((section) => ({
-      section,
-      name: SECTIONS[section].name,
-      level: permissions[section],
-      levelName: levelName(section, permissions[section]),
-    }));
+    return (Object.keys(SECTIONS) as Section[])
+      .filter((section) => permissions[section] !== 'none')
+      .map((section) => ({
+        section,
+        name: SECTIONS[section].name,
+        levelName: levelName(section, permissions[section]),
+      }));
   });
 
   open(): void {

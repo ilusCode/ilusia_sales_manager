@@ -5,6 +5,17 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **«Mi perfil» shows an employee only the sections they may reach.** Those without access are no
+  longer listed; with none, it says so. It closes only with the X at the top right: the «Cerrar»
+  button at the bottom is gone.
+- **Without a known session, only the sign-in screen.** When the app cannot check who is signed in,
+  such as when the service cannot be reached, it shows the sign-in screen instead of the menu with
+  «Sin conexión con la base de datos»; trying to sign in then says there is no connection. While it
+  checks, only «Cargando…» is shown, not the menu. If the session is still there when the
+  connection comes back, the app opens by itself on coming back to it.
+
 ## [1.10.0] - 2026-12-21
 
 ### Added

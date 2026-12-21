@@ -139,9 +139,9 @@ The commands use `kiri`, the server's container engine; `docker` works the same.
 
    It uses the same `infisical.env` key and the server's network, and listens only on
    `127.0.0.1:4340`. It writes the data in the same collections and format as the app, so nothing
-   moves, and the backups API keeps working on it. Since the app's version that sends each
-   employee only the data of their sections, it needs version 1.2.0 or later of it, which applies
-   those rules; update it first: `cd ~/ilusia/data-api && git pull && ./scripts/up-server.sh`.
+   moves, and the backups API keeps working on it. Version 1.8.0 of the app, which sends each
+   employee only the data of their sections, needs version 1.2.0 or later of it, which applies
+   those rules; update them together: `cd ~/ilusia/data-api && git pull && ./scripts/up-server.sh`.
 
 9. **The first administrator.** Nobody can sign in until it exists. It asks for the name, the user
    and the password twice, which is not shown:
@@ -169,7 +169,8 @@ The first time it is updated to version 1.4.0, which adds users, create the firs
 administrator as step 9 explains. Version 1.5.0 signs people in through the sign-in API: install
 it first (step 7). Version 1.6.0 saves the data through the data API: install it (step 8) and
 update the sign-in API to 1.1.0 first. Version 1.7.0 leaves the cleanup of unused photos to the
-files API: update it to 1.1.0 first (step 5).
+files API: update it to 1.1.0 first (step 5). Version 1.8.0 sends each employee only the data of
+their sections, and needs version 1.2.0 of the data API: update them together (step 8).
 
 ## Common problems
 

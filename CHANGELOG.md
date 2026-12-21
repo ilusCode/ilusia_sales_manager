@@ -5,6 +5,12 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **«Mi perfil».** Clicking one's name at the top, or in «Más» on the phone, opens a window with
+  the name, the user, the role and what one may do in each section; an administrator sees that
+  they may do everything. From it one can also change the password.
+
 ## [1.9.0] - 2026-12-21
 
 ### Security

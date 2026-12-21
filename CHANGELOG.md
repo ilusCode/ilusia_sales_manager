@@ -5,6 +5,26 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-21
+
+### Changed
+
+- **«Mi perfil» is its own page, at `/profile`.** The name at the top, or in «Más» on the phone,
+  opens it instead of a window, so it can be reloaded, bookmarked and left with the back button.
+  «Cambiar contraseña» on it opens the same dialog as the key. It shows an employee only the
+  sections they may reach; with none, it says so.
+- **Without a known session, only the sign-in screen.** When the app cannot check who is signed in,
+  such as when the service cannot be reached, it shows the sign-in screen instead of the menu with
+  «Sin conexión con la base de datos»; trying to sign in then says there is no connection. While it
+  checks, only «Cargando…» is shown, not the menu. If the session is still there when the
+  connection comes back, the app opens by itself on coming back to it.
+
+### Fixed
+
+- **The main buttons never turn white.** In Safari, the «Entrar» button of the sign-in screen could
+  be drawn white, hiding its white text, on opening any address of the app without a session. The
+  buttons no longer take the browser's own look, and have a solid blue under their gradient.
+
 ## [1.10.0] - 2026-12-21
 
 ### Added
@@ -463,6 +483,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.11.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.11.0
 [1.10.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.10.0
 [1.9.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.9.0
 [1.8.1]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.1

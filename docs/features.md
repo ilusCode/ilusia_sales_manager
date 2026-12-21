@@ -7,9 +7,10 @@ The top menu has: Ventas (sales), Pedidos (orders), Inventario (inventory), Clie
 Descuentos (discounts), Caja (cash), Reportes (reports), Historial (history) and Respaldos (backups), and
 for administrators Usuarios (users). The bell on the right gathers the alerts. Next to it are the
 name and role of who is signed in, a key to change one's own password and a button to sign out.
-Clicking the name opens «Mi perfil»: the name, the user, the role and what they may do in each
-section (an administrator, everything), with a button to change the password. On the phone the name
-is in «Más» and opens the same window. A
+Clicking the name opens «Mi perfil», its own page at `/profile`: the name, the user, the role and the sections they may reach,
+each with what they may do in it (an employee sees only those; an administrator, that they may do
+everything), with a button to change the password. On the phone the name
+is in «Más» and opens the same page. A
 small line at the bottom of every screen shows the version of the app, once signed in. The top bar
 with the menu always stays at the top of the screen while the page scrolls, on a computer and on a
 phone. Going to another screen, the page fades quickly from one to the other while the bars stay
@@ -34,7 +35,10 @@ cards, with each value under its column name, and dialogs open from the bottom o
 ## Signing in
 
 The sign-in screen shows the store's logo in the middle, above the user and password fields. The
-version line is not shown until someone signs in.
+version line is not shown until someone signs in. Nothing else of the app is shown until it is known
+who is signed in: if the session cannot be checked, such as without a connection to the service,
+the sign-in screen is shown, and it says so on trying to sign in. Once signed in, if the data cannot
+be read, the app shows «Sin conexión con la base de datos» with «Reintentar».
 
 Each person enters with their own **user** and **password**. The session lasts 30 days on that
 device, or until «Salir» (sign out). After 5 wrong passwords for a user from one device, that

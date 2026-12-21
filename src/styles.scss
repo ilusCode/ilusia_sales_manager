@@ -93,6 +93,8 @@ a {
 .button {
   display: inline-block;
   padding: 0.55rem 1rem;
+  // Never the browser's own look: Safari may draw a form's button white, and its white text with it.
+  appearance: none;
   border: 1px solid var(--accent);
   border-radius: 6px;
   background: var(--accent);
@@ -109,7 +111,8 @@ a {
 
   &:not(.secondary, .danger) {
     border-color: transparent;
-    background: var(--brand-gradient);
+    // The blue under the gradient keeps the white text readable if the gradient is not drawn.
+    background: var(--brand-gradient) var(--accent);
     box-shadow: 0 2px 8px rgb(106 52 230 / 30%);
 
     &:hover:not(:disabled) {

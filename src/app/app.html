@@ -1,6 +1,11 @@
-@if (user() === null) {
+@if (!user()) {
+  <!-- Until it is known who is signed in, nothing of the app is shown: only the sign-in screen. -->
   <main>
-    <app-login (signedIn)="open()" />
+    @if (user() === undefined && status() === 'loading') {
+      <p role="status">Cargando…</p>
+    } @else {
+      <app-login (signedIn)="open()" />
+    }
   </main>
 } @else {
   <header #header>
@@ -35,10 +40,10 @@
     <app-bell />
     @if (user(); as u) {
       <div class="account">
-        <button type="button" class="who" data-tooltip="Ver mi perfil" (click)="openProfile()">
+        <a class="who" routerLink="/profile" routerLinkActive="active" data-tooltip="Ver mi perfil">
           {{ u.name }}
           <span class="role">{{ roleName() }}</span>
-        </button>
+        </a>
         <button
           appIconButton
           icon="key"
@@ -78,10 +83,9 @@
         </a>
       }
       @if (user(); as u) {
-        <button type="button" class="sheet-user" (click)="openProfile()">
+        <a class="sheet-user" routerLink="/profile" (click)="moreOpen.set(false)">
           {{ u.name }} · {{ roleName() }}
-          <span class="sheet-hint">Ver mi perfil</span>
-        </button>
+        </a>
         <button type="button" (click)="changePassword()">
           <span class="tile" style="--tile: #5a6575"><app-icon name="key" /></span>
           Contraseña
@@ -125,7 +129,6 @@
 @if (user()) {
   <footer>Ilusia · versión {{ version }}</footer>
 }
-<app-profile-dialog (changePassword)="changePassword()" />
 <app-password-dialog />
 <app-notifications />
 <app-tooltip />

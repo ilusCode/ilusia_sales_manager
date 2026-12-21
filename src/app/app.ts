@@ -34,8 +34,7 @@ import { watchHeaderHeight } from './header-height';
 import { VERSION } from './version';
 import { Api, NotAllowed } from './data/api';
 import { Login } from './login/login';
-import { PasswordDialog } from './users/password-dialog';
-import { ProfileDialog } from './users/profile-dialog';
+import { PasswordDialog, PasswordPrompt } from './users/password-dialog';
 import { Access } from './users/access';
 import { Section as PermissionSection } from './users/permissions';
 import { ROLES } from './users/user';
@@ -59,7 +58,6 @@ interface Section {
     Login,
     Notifications,
     PasswordDialog,
-    ProfileDialog,
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
@@ -83,7 +81,6 @@ export class App implements OnInit {
   private readonly notifications = inject(NotificationsService);
   private readonly reload = inject(RELOAD);
   private readonly passwordDialog = viewChild.required(PasswordDialog);
-  private readonly profileDialog = viewChild.required(ProfileDialog);
   /** The menu bar, only there once someone is signed in. */
   private readonly header = viewChild<ElementRef<HTMLElement>>('header');
 
@@ -175,6 +172,8 @@ export class App implements OnInit {
     // On the phone, each value of a table shows the name of its column (see table-labels.ts).
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
+    // «Mi perfil» opens the same password dialog.
+    inject(PasswordPrompt).register(() => this.changePassword());
     afterNextRender(() => destroyRef.onDestroy(watchTables(host)));
     // On coming back to the app, or when the connection does, the data may have changed.
     const resume = () => this.resume();
@@ -225,7 +224,8 @@ export class App implements OnInit {
       this.cash.start();
       this.status.set('ready');
     } catch {
-      if (this.user() !== null) this.status.set('offline');
+      // Without knowing who it is, the sign-in screen is shown; it says if there is no connection.
+      this.status.set('offline');
     }
   }
 
@@ -233,8 +233,15 @@ export class App implements OnInit {
   private resume(): void {
     if (document.visibilityState !== 'visible') return;
     this.clock.refresh();
-    if (this.status() === 'offline') void this.open();
+    if (this.status() === 'offline' && this.user()) void this.open();
+    // On the sign-in screen, without losing what is being written: only if the session is back.
+    else if (this.status() === 'offline') void this.reopenSession();
     else if (this.status() === 'ready') this.api.reconnect();
+  }
+
+  /** Opens the app if the session that could not be checked is still there. */
+  private async reopenSession(): Promise<void> {
+    if (await this.api.session().catch(() => null)) await this.open();
   }
 
   /** Opens the app again, only if the service answers: without it, the page would be left blank. */
@@ -248,11 +255,6 @@ export class App implements OnInit {
       this.refreshing.set(false);
       this.notifications.flash('No se pudo actualizar: no hay conexión con el servicio.');
     }
-  }
-
-  protected openProfile(): void {
-    this.moreOpen.set(false);
-    this.profileDialog().open();
   }
 
   protected changePassword(): void {

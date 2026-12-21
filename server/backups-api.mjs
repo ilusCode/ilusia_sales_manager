@@ -2,8 +2,11 @@
  * The backups can be made by a separate service, the backups API (ilusia-backups-api, in Python),
  * which writes the same files in the same folder. When `BACKUPS_API_URL` says where it is, this
  * service forwards `/api/backups` and `/api/restore` to it and makes no backups of its own; the app
- * keeps calling the same routes.
+ * keeps calling the same routes. Each request carries the key both share, `INTERNAL_API_KEY`, in
+ * `X-Internal-Key`: the backups API answers no one else.
  */
+
+import { internalKey } from './files-api.mjs';
 
 /** A little less than the app waits, so the app hears why. */
 const TIMEOUT_MS = 110_000;
@@ -11,15 +14,15 @@ const TIMEOUT_MS = 110_000;
 /** The backups API could not be reached, or did not answer in time. */
 export class BackupsApiUnavailable extends Error {}
 
-export function createBackupsApi(base, request = fetch) {
+export function createBackupsApi(base, request = fetch, key = undefined) {
   async function call(path, body) {
     const options = body
       ? {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...internalKey(key) },
           body: JSON.stringify(body),
         }
-      : {};
+      : { headers: internalKey(key) };
     let response;
     try {
       response = await request(new URL(path, base), {

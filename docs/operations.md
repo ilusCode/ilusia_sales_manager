@@ -48,10 +48,11 @@
    The settings are secrets of the `ilusa_sales_manager` project, in the **dev** environment.
    [.infisical.yaml](../.infisical.yaml) links the folder to that project and holds no secrets.
 
-   | Secret          | Required | What it is                                                             |
-   | --------------- | -------- | ---------------------------------------------------------------------- |
-   | `MONGODB_URI`   | Yes      | The connection, such as `mongodb://user:password@server:27017/ilusia`. |
-   | `BACKUP_FOLDER` | No       | Another folder for the backups, such as iCloud or an external drive.   |
+   | Secret             | Required                      | What it is                                                                          |
+   | ------------------ | ----------------------------- | ----------------------------------------------------------------------------------- |
+   | `MONGODB_URI`      | Yes                           | The connection, such as `mongodb://user:password@server:27017/ilusia`.              |
+   | `BACKUP_FOLDER`    | No                            | Another folder for the backups, such as iCloud or an external drive.                |
+   | `INTERNAL_API_KEY` | With the files or backups API | The key they share with this service, such as the output of `openssl rand -hex 32`. |
 
    To use another environment: `INFISICAL_ENV=prod npm start`.
 

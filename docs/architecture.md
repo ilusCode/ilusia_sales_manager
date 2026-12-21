@@ -27,7 +27,7 @@ flowchart LR
   N -- "screens and code" --> NG
   N -- "/api/…" --> NG
   NG -- "forwards /api (proxy.conf.json)" --> S
-  I -- "on start: MONGODB_URI, BACKUP_FOLDER" --> S
+  I -- "on start: MONGODB_URI, BACKUP_FOLDER,<br/>INTERNAL_API_KEY" --> S
   S -- "reads and saves" --> M
   S -- "every 10 min, if anything changed" --> B
   S -. "change notices (events)" .-> N
@@ -44,9 +44,13 @@ flowchart LR
 
    Each step that fails says why in the terminal. It stops if `MONGODB_URI` is missing.
 
-2. Starts the service on `127.0.0.1:4300`, connected to MongoDB.
-3. Starts the backup timer (every 10 minutes).
-4. Starts `ng serve` on `localhost:4200`, without passing it the MongoDB password.
+2. Says which separate APIs it uses, from their `*_API_URL` settings, and warns when the files
+   or backups API is set without `INTERNAL_API_KEY` ([apis.mjs](../server/apis.mjs), shared with
+   `npm run serve`).
+3. Starts the service on `127.0.0.1:4300`, connected to MongoDB.
+4. Starts the backup timer (every 10 minutes).
+5. Starts `ng serve` on `localhost:4200`, without passing it the MongoDB password or
+   `INTERNAL_API_KEY`.
 
 The browser only talks to `localhost:4200`; anything under `/api` is forwarded to the service.
 
@@ -159,7 +163,8 @@ first. That API keeps the photos in the same `files` collection and with the sam
 and the cleanup of unused photos read them as before. If it cannot be reached, the routes answer
 `503`. That API also deletes the photos no product has used for more than a day (from its version
 1.1.0), so with `FILES_API_URL` this service no longer does it when it starts. Without
-`FILES_API_URL`, this service keeps them itself.
+`FILES_API_URL`, this service keeps them itself. Every request carries the `INTERNAL_API_KEY`
+secret in `X-Internal-Key` (see [Service security](#service-security)).
 
 **Backups:** with `BACKUPS_API_URL`, `GET /api/backups`, `POST /api/backups` and `POST /api/restore`
 are forwarded to the backups API (ilusia-backups-api, in Python) by
@@ -168,7 +173,8 @@ content type is still checked here first, and after a restore this service still
 open tabs. The API follows the same rules as [backups.mjs](../server/backups.mjs) and
 [database.mjs](../server/database.mjs): the same files, the same choice of which to keep, and
 restoring as a single save through the `state` revision, so both services can work on the
-database at the same time. If it cannot be reached, the routes answer `503`.
+database at the same time. If it cannot be reached, the routes answer `503`. Every request
+carries the `INTERNAL_API_KEY` secret in `X-Internal-Key`, as for the photos.
 
 **Signing in:** with `AUTH_API_URL`, `POST /api/login`, `POST /api/logout`, `GET /api/session`,
 `POST /api/password` and the `/api/users` routes are forwarded to the sign-in API
@@ -221,6 +227,12 @@ built app, without `ng serve`: see [Running it on the server](deployment.md).
   for a year (`Strict-Transport-Security`), not to be shown inside other pages, not to guess file
   types and not to tell other sites where the person came from.
 - It checks the shape of the changes before saving them.
+- The files and backups APIs check no session, so they need to know a request comes from this
+  service: it sends the `INTERNAL_API_KEY` secret of Infisical in `X-Internal-Key` with every
+  request to them, and from version 1.2.0 of the files API and 1.1.0 of the backups API they
+  answer `403` to any other, and do not start without the key. The key never reaches the browser:
+  `npm start` leaves it out of what `ng serve` receives. The sign-in and data APIs check the
+  session of each request themselves.
 - It needs a signed-in user for everything but signing in, and an administrator to manage users
   or restore backups (see [Users and sessions](#users-and-sessions)). Users and sessions are not
   part of the backups.

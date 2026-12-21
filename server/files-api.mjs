@@ -1,20 +1,30 @@
 /**
  * The photos can be kept by a separate service, the files API (ilusia-files-api, in Python), which
  * uses the same MongoDB collection. When `FILES_API_URL` says where it is, this service forwards
- * `/api/files` to it; the app keeps calling the same routes.
+ * `/api/files` to it; the app keeps calling the same routes. Each request carries the key both
+ * share, `INTERNAL_API_KEY`, in `X-Internal-Key`: the files API answers no one else.
  */
 
 const TIMEOUT_MS = 30_000;
 
+/** The header that tells the files and backups APIs the request comes from this service. */
+export function internalKey(key) {
+  return key ? { 'X-Internal-Key': key } : {};
+}
+
 /** The files API could not be reached, or did not answer in time. */
 export class FilesApiUnavailable extends Error {}
 
-export function createFilesApi(base, request = fetch) {
+export function createFilesApi(base, request = fetch, key = undefined) {
   const url = (id) => new URL(id ? `/api/files/${encodeURIComponent(id)}` : '/api/files', base);
 
   async function call(target, options = {}) {
     try {
-      return await request(target, { ...options, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      return await request(target, {
+        ...options,
+        headers: { ...options.headers, ...internalKey(key) },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
     } catch (error) {
       throw new FilesApiUnavailable(error.cause?.message ?? error.message);
     }

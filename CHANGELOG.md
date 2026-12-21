@@ -5,6 +5,17 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-21
+
+### Security
+
+- **The files and backups APIs know the requests come from Ilusia.** The service sends the
+  `INTERNAL_API_KEY` secret of Infisical in an `X-Internal-Key` header with every request it
+  forwards to them. From version 1.2.0 of the files API and 1.1.0 of the backups API, they answer
+  nothing else, so another program on the server cannot read the photos or restore a backup by
+  calling them directly. It warns on start when one of them is set and the key is missing, and
+  `npm start` does not pass the key to `ng serve`.
+
 ## [1.8.1] - 2026-12-21
 
 ### Security
@@ -444,6 +455,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.9.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.9.0
 [1.8.1]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.1
 [1.8.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.0
 [1.7.7]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.7.7

@@ -44,9 +44,13 @@ flowchart LR
 
    Each step that fails says why in the terminal. It stops if `MONGODB_URI` is missing.
 
-2. Starts the service on `127.0.0.1:4300`, connected to MongoDB.
-3. Starts the backup timer (every 10 minutes).
-4. Starts `ng serve` on `localhost:4200`, without passing it the MongoDB password.
+2. Says which separate APIs it uses, from their `*_API_URL` settings, and warns when the files
+   or backups API is set without `INTERNAL_API_KEY` ([apis.mjs](../server/apis.mjs), shared with
+   `npm run serve`).
+3. Starts the service on `127.0.0.1:4300`, connected to MongoDB.
+4. Starts the backup timer (every 10 minutes).
+5. Starts `ng serve` on `localhost:4200`, without passing it the MongoDB password or
+   `INTERNAL_API_KEY`.
 
 The browser only talks to `localhost:4200`; anything under `/api` is forwarded to the service.
 

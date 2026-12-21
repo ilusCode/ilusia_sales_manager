@@ -387,7 +387,7 @@ flowchart TB
     history["history/"]
     backups["backups/"]
     login["login/<br/>Sign-in screen"]
-    users["users/<br/>Users, own password"]
+    users["users/<br/>Users, own profile and password"]
   end
   subgraph Shared["Shared pieces"]
     direction LR

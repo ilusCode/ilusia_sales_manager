@@ -158,6 +158,14 @@ describe('App', () => {
     expect(screen.isOpen()).toBe(true);
   });
 
+  it('opens the profile from the name, and from it the password', async () => {
+    const screen = await TestScreen.open(App);
+    await screen.press('Ana Administrador');
+    expect(screen.text('dialog[open]')).toContain('Mi perfil');
+    await screen.press('Cambiar contraseña');
+    expect(screen.text('dialog[open]')).toContain('Contraseña actual');
+  });
+
   it('counts on its section the orders to take care of', async () => {
     const { id: customerId } = await addCustomer();
     const { id: productId } = await addProduct();

@@ -1,6 +1,6 @@
 import { inject, Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { Api, Conflict } from './api';
-import { Collection, COLLECTIONS, compare, AppData, emptyData } from './data';
+import { AppData, Collection, COLLECTIONS, compare, emptyData } from './data';
 
 const MAX_ATTEMPTS = 5;
 
@@ -18,8 +18,24 @@ export class Store {
   private updating = false;
   private listening = false;
 
+  /** The collections the user received; the others are shown empty. */
+  private readonly received = signal<ReadonlySet<Collection>>(new Set());
+
   list<C extends Collection>(collection: C): Signal<AppData[C]> {
     return this.lists[collection].asReadonly();
+  }
+
+  /**
+   * Whether the user received that collection: each one gets only those of the sections they may
+   * see. One that was not received is empty, but that does not mean it has nothing.
+   */
+  has(collection: Collection): boolean {
+    return this.received().has(collection);
+  }
+
+  /** Whether the user received every collection, as an administrator does. */
+  hasAll(): boolean {
+    return COLLECTIONS.every((c) => this.has(c));
   }
 
   /** Replaces a list. Can only be used inside `save`. */
@@ -86,7 +102,8 @@ export class Store {
   private async read(): Promise<void> {
     const { revision, data } = await this.api.read();
     this.revision = revision;
-    this.show(data);
+    this.received.set(new Set(COLLECTIONS.filter((c) => Array.isArray(data[c]))));
+    this.show({ ...emptyData(), ...data });
   }
 
   private snapshot(): AppData {

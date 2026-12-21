@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { CashService } from '../cash/cash.service';
+import { NotAllowed } from '../data/api';
 import { open, setStock, TestApi } from '../data/test-api';
 import { HistoryService } from '../history/history.service';
 import { InventoryService } from '../inventory/inventory.service';
@@ -91,6 +92,16 @@ describe('PurchasesService', () => {
     expect(purchases.get(purchase.id)?.canceledAt).toBeDefined();
     expect(inventory.get(id)).toMatchObject({ stock: 5, cost: 10 });
     expect(cash.expenses()).toEqual([]);
+  });
+
+  it('canceling a purchase paid with cash needs to receive the expenses', async () => {
+    const { buy } = await prepare();
+    const purchase = await buy(5, 20, true);
+    api.hidden = ['expenses'];
+    await open(api);
+    await expect(TestBed.inject(PurchasesService).cancel(purchase.id)).rejects.toThrow(NotAllowed);
+    expect(api.data.purchases[0].canceledAt).toBeUndefined();
+    expect(api.data.expenses.length).toBe(1);
   });
 
   it('canceling keeps a cost that was changed later, and needs the stock', async () => {

@@ -20,9 +20,12 @@ import { isDeepStrictEqual } from 'node:util';
 import {
   allPermissions,
   can,
+  canChangeProducts,
   canSave,
   checkedPermissions,
   permissionsOf,
+  READERS,
+  readable,
   SECTIONS,
   WRITERS,
 } from '../server/permissions.mjs';
@@ -35,11 +38,14 @@ export const REQUIRED = {
   data: [
     'SECTIONS',
     'WRITERS',
+    'READERS',
     'allPermissions',
     'checkedPermissions',
     'permissionsOf',
     'can',
     'canSave',
+    'readable',
+    'canChangeProducts',
   ],
 };
 
@@ -93,8 +99,14 @@ export function cases() {
   canCases.push([{ sales: 'banana' }, 'sales', 'view'], [{}, 'sales', 'none']);
 
   const change = { save: [], remove: [] };
+  const removal = { save: [], remove: ['x'] };
   const changes = [
     ...[...Object.keys(WRITERS), 'history', 'unknown'].map((name) => ({ [name]: change })),
+    ...['products', 'sales', 'orders', 'customers'].map((name) => ({ [name]: removal })),
+    { sales: { save: [], remove: 'x' } },
+    { products: { save: [], remove: [], orders: [] } },
+    { products: { save: [], remove: [], orders: null } },
+    { orders: { save: [] } },
     { history: change, sales: change, products: change },
     { products: change, categories: change, images: change, purchases: change },
     { expenses: change, cashCuts: change },
@@ -105,12 +117,40 @@ export function cases() {
   ];
   const canSaveCases = sets.flatMap((permissions) => changes.map((c) => [permissions, c]));
 
+  // Products a save keeps, against the stored ones.
+  const mug = { id: 'mug', name: 'Mug', price: 100, cost: 50, stock: 5, updatedAt: 'a' };
+  const sold = { ...mug, stock: 4, updatedAt: 'b' };
+  const products = [
+    [[sold], [mug]],
+    [[{ updatedAt: 'b', stock: 4, cost: 50, price: 100, name: 'Mug', id: 'mug' }], [mug]],
+    [[{ ...sold, price: 1 }], [mug]],
+    [[{ ...sold, cost: 1 }], [mug]],
+    [[{ ...sold, extra: true }], [mug]],
+    [[{ ...sold, stock: -1 }], [mug]],
+    [[{ ...sold, stock: 1.5 }], [mug]],
+    [[{ ...sold, stock: '4' }], [mug]],
+    [[{ ...sold, id: 'new' }], [mug]],
+    [[sold], []],
+    [
+      [sold, { ...mug, id: 'cup' }],
+      [mug, { ...mug, id: 'cup' }],
+    ],
+    [[], []],
+    [['mug'], [mug]],
+    [null, []],
+  ];
+  const canChangeProductsCases = sets.flatMap((permissions) =>
+    products.map(([saved, current]) => [permissions, saved, current]),
+  );
+
   return {
     values,
     withCurrent: values.flatMap((value) => sets.slice(0, 3).map((current) => [value, current])),
     users,
     can: canCases,
     canSave: canSaveCases,
+    readable: sets,
+    canChangeProducts: canChangeProductsCases,
   };
 }
 
@@ -120,6 +160,7 @@ export function expected(input) {
   return {
     SECTIONS,
     WRITERS,
+    READERS,
     allPermissions: allPermissions(),
     checkedPermissions: input.values.map((v) => answer(checkedPermissions(v))),
     checkedPermissionsWithCurrent: input.withCurrent.map(([v, c]) =>
@@ -128,6 +169,10 @@ export function expected(input) {
     permissionsOf: input.users.map((user) => permissionsOf(user)),
     can: input.can.map(([p, section, level]) => can(p, section, level)),
     canSave: input.canSave.map(([p, changes]) => canSave(p, changes)),
+    readable: input.readable.map((p) => readable(p)),
+    canChangeProducts: input.canChangeProducts.map(([p, saved, current]) =>
+      canChangeProducts(p, saved, current),
+    ),
   };
 }
 
@@ -143,7 +188,7 @@ export function differences(input, want, got, required = []) {
       if (required.includes(rule)) found.push(`${rule}: missing`);
       continue;
     }
-    if (rule === 'SECTIONS' || rule === 'WRITERS') {
+    if (['SECTIONS', 'WRITERS', 'READERS'].includes(rule)) {
       // The order counts: it is the order of the menu.
       if (!isDeepStrictEqual(Object.entries(theirs), Object.entries(value))) {
         found.push(`${rule}: ${JSON.stringify(theirs)} instead of ${JSON.stringify(value)}`);
@@ -160,6 +205,8 @@ export function differences(input, want, got, required = []) {
       permissionsOf: input.users,
       can: input.can,
       canSave: input.canSave,
+      readable: input.readable,
+      canChangeProducts: input.canChangeProducts,
     }[rule];
     value.forEach((answer, i) => {
       if (!isDeepStrictEqual(theirs[i], answer)) {

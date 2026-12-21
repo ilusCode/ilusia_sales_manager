@@ -105,6 +105,14 @@ describe('Migration', () => {
     expect(api.data.sales.length).toBe(2);
   });
 
+  it('does nothing for who does not receive all the data', async () => {
+    fillBrowser();
+    api.hidden = ['discounts', 'history'];
+    await migrate();
+    expect(api.revision).toBe(0);
+    expect(localStorage.getItem('ilusia.migrado')).toBeNull();
+  });
+
   it('a new database starts with the cost price discount', async () => {
     await migrate();
     await migrate();

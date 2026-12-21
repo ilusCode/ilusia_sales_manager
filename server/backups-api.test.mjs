@@ -56,3 +56,23 @@ test('says when the backups API cannot be reached or does not answer JSON', asyn
     body: { error: 'The backups API answered 502.' },
   });
 });
+
+test('sends the internal key with every request', async () => {
+  const headers = [];
+  const api = createBackupsApi(
+    BASE,
+    async (url, options) => {
+      headers.push(options.headers);
+      return Response.json({ created: true });
+    },
+    'key-of-the-test',
+  );
+  await api.list();
+  await api.create();
+  await api.restore('2026-12-09T23-50-00-000Z');
+  assert.deepEqual(headers, [
+    { 'X-Internal-Key': 'key-of-the-test' },
+    { 'Content-Type': 'application/json', 'X-Internal-Key': 'key-of-the-test' },
+    { 'Content-Type': 'application/json', 'X-Internal-Key': 'key-of-the-test' },
+  ]);
+});

@@ -43,6 +43,25 @@ test('keeps the id inside its route', async () => {
   assert.deepEqual(urls, [`${BASE}/api/files/..%2Fbackups`]);
 });
 
+test('sends the internal key with every request, and no header without one', async () => {
+  const headers = [];
+  const record = async (url, options) => {
+    headers.push(options.headers);
+    return Response.json({ id: 'abc' }, { status: 201 });
+  };
+  const api = createFilesApi(BASE, record, 'key-of-the-test');
+  await api.upload('image/png', Buffer.from('x'));
+  await api.read('abc');
+  assert.deepEqual(headers, [
+    { 'Content-Type': 'image/png', 'X-Internal-Key': 'key-of-the-test' },
+    { 'X-Internal-Key': 'key-of-the-test' },
+  ]);
+
+  headers.length = 0;
+  await createFilesApi(BASE, record).read('abc');
+  assert.deepEqual(headers, [{}]);
+});
+
 test('says when the files API cannot be reached or does not answer JSON', async () => {
   const down = createFilesApi(BASE, async () => {
     throw new TypeError('fetch failed', { cause: new Error('connect ECONNREFUSED') });

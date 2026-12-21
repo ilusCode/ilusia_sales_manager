@@ -36,6 +36,11 @@ if (process.env.FILES_API_URL) {
 if (process.env.BACKUPS_API_URL) {
   console.log(`Los respaldos los hace la API de respaldos en ${process.env.BACKUPS_API_URL}.`);
 }
+if ((process.env.FILES_API_URL || process.env.BACKUPS_API_URL) && !process.env.INTERNAL_API_KEY) {
+  console.warn(
+    'Falta INTERNAL_API_KEY: las APIs de fotos y de respaldos rechazarán lo que este servicio les pida.',
+  );
+}
 if (process.env.AUTH_API_URL) {
   console.log(
     `El inicio de sesión lo hace la API de inicio de sesión en ${process.env.AUTH_API_URL}.`,
@@ -56,6 +61,7 @@ const server = await startServer({
   backupsApi: process.env.BACKUPS_API_URL || undefined,
   authApi: process.env.AUTH_API_URL || undefined,
   dataApi: process.env.DATA_API_URL || undefined,
+  internalApiKey: process.env.INTERNAL_API_KEY || undefined,
   staticFolder: STATIC_FOLDER,
 });
 console.log(`Ilusia escucha en http://${host}:${port}.`);

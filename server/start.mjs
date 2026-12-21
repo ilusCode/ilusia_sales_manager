@@ -19,6 +19,11 @@ if (process.env.FILES_API_URL) {
 if (process.env.BACKUPS_API_URL) {
   console.log(`Los respaldos los hace la API de respaldos en ${process.env.BACKUPS_API_URL}.`);
 }
+if ((process.env.FILES_API_URL || process.env.BACKUPS_API_URL) && !process.env.INTERNAL_API_KEY) {
+  console.warn(
+    'Falta INTERNAL_API_KEY: las APIs de fotos y de respaldos rechazarán lo que este servicio les pida.',
+  );
+}
 if (process.env.AUTH_API_URL) {
   console.log(
     `El inicio de sesión lo hace la API de inicio de sesión en ${process.env.AUTH_API_URL}.`,
@@ -36,11 +41,13 @@ await startServer({
   backupsApi: process.env.BACKUPS_API_URL || undefined,
   authApi: process.env.AUTH_API_URL || undefined,
   dataApi: process.env.DATA_API_URL || undefined,
+  internalApiKey: process.env.INTERNAL_API_KEY || undefined,
   // Here the app is served over plain HTTP; the session cookie must still travel.
   secureCookies: false,
 });
 
-const { MONGODB_URI: _, ...env } = process.env;
+// The app being built needs neither the database nor the key of the APIs.
+const { MONGODB_URI: _, INTERNAL_API_KEY: __, ...env } = process.env;
 const app = spawn(
   process.execPath,
   ['node_modules/@angular/cli/bin/ng.js', 'serve', ...process.argv.slice(2)],

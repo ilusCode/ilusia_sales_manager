@@ -62,6 +62,12 @@ export const routes: Routes = [
     canMatch: [onlyAdmins],
     loadChildren: () => import('./users/users.routes').then((m) => m.USERS_ROUTES),
   },
+  // Anyone signed in: what the app knows of them.
+  {
+    path: 'profile',
+    title: 'Mi perfil | Ilusia',
+    loadComponent: () => import('./users/profile/profile').then((m) => m.ProfilePage),
+  },
   // Without access to the inventory, the guard sends them to the home page.
   { path: '**', redirectTo: 'inventory' },
 ];

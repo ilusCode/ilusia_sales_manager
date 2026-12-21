@@ -1,9 +1,27 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, inject, Injectable, signal, viewChild } from '@angular/core';
 import { Api } from '../data/api';
 import { Submission } from '../data/submission';
 import { NotificationsService } from '../notifications/notifications.service';
 import { Dialog } from '../ui/dialog';
 import { MIN_PASSWORD } from './user';
+
+/**
+ * Opens, from any screen, the one password dialog the app has (see app.ts), so that its fields are
+ * never twice on the page.
+ */
+@Injectable({ providedIn: 'root' })
+export class PasswordPrompt {
+  private opener?: () => void;
+
+  /** The app says how it opens it. */
+  register(open: () => void): void {
+    this.opener = open;
+  }
+
+  open(): void {
+    this.opener?.();
+  }
+}
 
 /** Lets whoever is signed in change their own password. Opened with `open()`. */
 @Component({

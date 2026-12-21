@@ -342,7 +342,9 @@ sequenceDiagram
 
 - In the app, [api.ts](../src/app/data/api.ts) keeps who is signed in; a `401` at any time shows
   the sign-in screen again. The `/users` route is guarded for administrators
-  ([users.routes.ts](../src/app/users/users.routes.ts)).
+  ([users.routes.ts](../src/app/users/users.routes.ts)). `/profile` («Mi perfil») is open to
+  anyone signed in; its «Cambiar contraseña» opens the app's one password dialog through
+  `PasswordPrompt` ([password-dialog.ts](../src/app/users/password-dialog.ts)).
 - The first administrator is created with [users-cli.mjs](../server/users-cli.mjs)
   (`npm run users -- add`), which talks to MongoDB directly.
 

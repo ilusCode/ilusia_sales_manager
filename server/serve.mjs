@@ -5,6 +5,7 @@
  */
 import { stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { announceApis, apiOptions } from './apis.mjs';
 import { loadConfig } from './config.mjs';
 import { startServer } from './server.mjs';
 
@@ -30,25 +31,7 @@ if (!(await stat(STATIC_FOLDER).catch(() => null))) {
   await fail('Falta la aplicación compilada: ejecuta «npm run build».');
 }
 console.log(`Configuración tomada de ${source}.`);
-if (process.env.FILES_API_URL) {
-  console.log(`Las fotos se guardan con la API de fotos en ${process.env.FILES_API_URL}.`);
-}
-if (process.env.BACKUPS_API_URL) {
-  console.log(`Los respaldos los hace la API de respaldos en ${process.env.BACKUPS_API_URL}.`);
-}
-if ((process.env.FILES_API_URL || process.env.BACKUPS_API_URL) && !process.env.INTERNAL_API_KEY) {
-  console.warn(
-    'Falta INTERNAL_API_KEY: las APIs de fotos y de respaldos rechazarán lo que este servicio les pida.',
-  );
-}
-if (process.env.AUTH_API_URL) {
-  console.log(
-    `El inicio de sesión lo hace la API de inicio de sesión en ${process.env.AUTH_API_URL}.`,
-  );
-}
-if (process.env.DATA_API_URL) {
-  console.log(`Los datos los guarda la API de datos en ${process.env.DATA_API_URL}.`);
-}
+announceApis();
 
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT) || 4300;
@@ -57,11 +40,7 @@ const server = await startServer({
   host,
   port,
   backupFolder: resolve(process.env.BACKUP_FOLDER || 'backups/auto'),
-  filesApi: process.env.FILES_API_URL || undefined,
-  backupsApi: process.env.BACKUPS_API_URL || undefined,
-  authApi: process.env.AUTH_API_URL || undefined,
-  dataApi: process.env.DATA_API_URL || undefined,
-  internalApiKey: process.env.INTERNAL_API_KEY || undefined,
+  ...apiOptions(),
   staticFolder: STATIC_FOLDER,
 });
 console.log(`Ilusia escucha en http://${host}:${port}.`);

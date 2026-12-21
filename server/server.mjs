@@ -12,11 +12,16 @@ import { serveFile } from './static.mjs';
 import { createUsers, stampHistory, UserError } from './users.mjs';
 
 const MEGABYTE = 1024 * 1024;
-/** The app's pages are not shown inside other pages, nor say where the person came from. */
+/**
+ * The app's pages are not shown inside other pages, nor say where the person came from, and the
+ * browser keeps using HTTPS for the store's name, as Tailscale serves it (it ignores this header
+ * over plain HTTP, as on this computer). Each page also says what it may load (static.mjs).
+ */
 const PAGE_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=31536000',
 };
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
 /** Routes that work without signing in. */

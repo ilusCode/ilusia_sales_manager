@@ -5,6 +5,15 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- **The pages say what they may load.** The app's pages now send a `Content-Security-Policy`: they
+  load scripts, styles and data only from the store itself, run only the inline script the build
+  wrote, and cannot be shown inside other sites. If someone managed to slip a script into a page,
+  the browser would not run it.
+- **The store's name always uses HTTPS.** The pages ask the browser to keep using HTTPS for the
+  store's name for a year (`Strict-Transport-Security`).
+
 ## [1.8.0] - 2026-12-21
 
 ### Security

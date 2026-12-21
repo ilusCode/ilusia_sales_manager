@@ -62,7 +62,8 @@ export function allowedHost(hostname) {
  * the files API, the photos go to it instead of straight to MongoDB, and it deletes the unused
  * ones; with `backupsApi`, the backups
  * API makes the backups; with `authApi`, the sign-in API signs people in and manages the users;
- * with `dataApi`, the data API reads and saves the store's data.
+ * with `dataApi`, the data API reads and saves the store's data. `internalApiKey` goes with every
+ * request to the files and backups APIs, which answer no one without it.
  * `database` replaces the MongoDB one, for the tests.
  */
 export function startServer({
@@ -76,15 +77,16 @@ export function startServer({
   backupsApi,
   authApi,
   dataApi,
+  internalApiKey,
   secureCookies = true,
   database = createDatabase(uri, prefix),
 }) {
   const users = createUsers(database.collection);
   const limits = createSignInLimits();
   const cookie = (token) => sessionCookie(token, { secure: secureCookies });
-  const files = filesApi ? createFilesApi(filesApi) : null;
+  const files = filesApi ? createFilesApi(filesApi, fetch, internalApiKey) : null;
   // With the backups API, it makes the backups; this service only passes the requests on.
-  const remoteBackups = backupsApi ? createBackupsApi(backupsApi) : null;
+  const remoteBackups = backupsApi ? createBackupsApi(backupsApi, fetch, internalApiKey) : null;
   const backups = remoteBackups ? null : createBackups(database, backupFolder);
   const remoteAuth = authApi ? createAuthApi(authApi) : null;
   const remoteData = dataApi ? createDataApi(dataApi) : null;

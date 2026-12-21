@@ -171,16 +171,20 @@ it first (step 7). Version 1.6.0 saves the data through the data API: install it
 update the sign-in API to 1.1.0 first. Version 1.7.0 leaves the cleanup of unused photos to the
 files API: update it to 1.1.0 first (step 5). Version 1.8.0 sends each employee only the data of
 their sections, and needs version 1.2.0 of the data API: update them together (step 8).
+Version 1.9.0 sends the `INTERNAL_API_KEY` secret to the files and backups APIs: create it in
+Infisical's `dev` first (`openssl rand -hex 32`), update the app, and only then the files API to
+1.2.0 and the backups API to 1.1.0, which refuse any request without it.
 
 ## Common problems
 
-| Message in the log                                     | What to do                                                                      |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `No se pudo leer Infisical con la llave del servidor…` | Check `infisical.env`, and that the identity can read the project's `dev`.      |
-| `Falta MONGODB_URI…`                                   | The identity reads the project, but `dev` has no `MONGODB_URI`.                 |
-| `No se pudo usar la API de fotos…`                     | Check the files API: `kiri ps`, or `./scripts/up-server.sh` in `files-api`.     |
-| `No se pudo usar la API de respaldos…`                 | Check the backups API: `kiri ps`, or `./scripts/up-server.sh` in `backups-api`. |
-| `No se pudo usar la API de inicio de sesión…`          | Check the sign-in API: `kiri ps`, or `./scripts/up-server.sh` in `auth-api`.    |
-| `No se pudo usar la API de datos…`                     | Check the data API: `kiri ps`, or `./scripts/up-server.sh` in `data-api`.       |
-| `No se pudo conectar a MongoDB…`                       | Check that MongoDB is running on the server.                                    |
-| «Aún no hay usuarios» on the sign-in screen            | Create the first administrator (step 9).                                        |
+| Message in the log                                     | What to do                                                                              |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `No se pudo leer Infisical con la llave del servidor…` | Check `infisical.env`, and that the identity can read the project's `dev`.              |
+| `Falta MONGODB_URI…`                                   | The identity reads the project, but `dev` has no `MONGODB_URI`.                         |
+| `Falta INTERNAL_API_KEY…`                              | Add `INTERNAL_API_KEY` to `dev`; the files and backups APIs refuse requests without it. |
+| `No se pudo usar la API de fotos…`                     | Check the files API: `kiri ps`, or `./scripts/up-server.sh` in `files-api`.             |
+| `No se pudo usar la API de respaldos…`                 | Check the backups API: `kiri ps`, or `./scripts/up-server.sh` in `backups-api`.         |
+| `No se pudo usar la API de inicio de sesión…`          | Check the sign-in API: `kiri ps`, or `./scripts/up-server.sh` in `auth-api`.            |
+| `No se pudo usar la API de datos…`                     | Check the data API: `kiri ps`, or `./scripts/up-server.sh` in `data-api`.               |
+| `No se pudo conectar a MongoDB…`                       | Check that MongoDB is running on the server.                                            |
+| «Aún no hay usuarios» on the sign-in screen            | Create the first administrator (step 9).                                                |

@@ -5,6 +5,8 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-21
+
 ### Security
 
 - **The pages say what they may load.** The app's pages now send a `Content-Security-Policy`: they
@@ -442,6 +444,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.8.1]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.1
 [1.8.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.8.0
 [1.7.7]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.7.7
 [1.7.6]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.7.6

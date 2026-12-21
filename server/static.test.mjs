@@ -3,7 +3,8 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { findFile } from './static.mjs';
+import { createHash } from 'node:crypto';
+import { contentSecurityPolicy, findFile } from './static.mjs';
 
 test('serves the app files and its screens, and nothing outside its folder', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'static-'));
@@ -30,4 +31,16 @@ test('serves the app files and its screens, and nothing outside its folder', asy
   ]) {
     assert.equal(await findFile(folder, outside), undefined, outside);
   }
+});
+
+test('lets a page run only the inline scripts it was built with', () => {
+  const code = "document.title='x'";
+  const hash = createHash('sha256').update(code).digest('base64');
+  const policy = contentSecurityPolicy(
+    `<style>a{}</style><script src="main.js" type="module"></script><script>${code}</script>`,
+  );
+  assert.match(policy, new RegExp(`script-src 'self' 'sha256-${hash.replace(/[+/]/g, '\\$&')}';`));
+  assert.match(policy, /object-src 'none'/);
+  assert.match(policy, /frame-ancestors 'none'/);
+  assert.match(contentSecurityPolicy('<h1>Ilusia</h1>'), /script-src 'self';/);
 });

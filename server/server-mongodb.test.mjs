@@ -335,6 +335,11 @@ test('serves the app and its screens, and not what is outside its folder', async
   assert.equal(await page.text(), '<h1>Ilusia</h1>');
   assert.equal(page.headers.get('cache-control'), 'no-cache');
   assert.equal(page.headers.get('x-frame-options'), 'DENY');
+  assert.equal(page.headers.get('strict-transport-security'), 'max-age=31536000');
+  assert.match(
+    page.headers.get('content-security-policy'),
+    /^default-src 'self'; script-src 'self';/,
+  );
   const script = await fetch(`${base}/main-ABCDEFGH.js`, { method: 'HEAD' });
   assert.match(script.headers.get('cache-control'), /immutable/);
   assert.equal(script.headers.get('content-length'), '5');

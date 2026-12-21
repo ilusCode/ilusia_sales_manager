@@ -74,13 +74,12 @@
 
 6. Open <http://localhost:4200/> and sign in with that user.
 
-To use it from another device on the same network, such as a tablet in the store, start it with
-`npm start -- --host 0.0.0.0` and open the `Network` address it prints, such as
-`http://192.168.x.x:4200/`. To open it by the computer's Tailscale name, add
-`--allowed-hosts .ts.net`: `npm start -- --host 0.0.0.0 --allowed-hosts .ts.net`. Everyone still
-needs a user and password, but `npm start` serves plain HTTP, so the password travels unencrypted
-on that network: do it only on a network you trust. On the server, Tailscale serves it over
-HTTPS.
+It only answers on this computer. To try it from a phone or another device of the Tailscale
+network, start it on this computer's Tailscale address only, and open it by the computer's
+Tailscale name: `npm start -- --host <Tailscale address> --allowed-hosts .ts.net` (the address is
+the one `tailscale ip -4` prints). Do not use `--host 0.0.0.0`: it opens it to the whole local
+network, and `npm start` serves plain HTTP, so the session would travel unencrypted on it. On the
+server, Tailscale serves it over HTTPS.
 
 > `npm start` starts the service and the screens. `ng serve` only starts the screens, and the app
 > shows «Sin conexión con la base de datos» (no connection to the database).

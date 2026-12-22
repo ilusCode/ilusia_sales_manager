@@ -1,3 +1,5 @@
+import { normalize } from '../text';
+
 export interface CustomerData {
   name: string;
   /** Only the 10 digits, or empty. */
@@ -32,6 +34,20 @@ export function phoneText(phone: string): string {
   return /^(55|56|33|81)/.test(phone)
     ? phone.replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3')
     : phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
+}
+
+/**
+ * Whether the customer's name or email holds `search`, ignoring case and accents, or their phone
+ * holds its digits, however they are typed (`55 1234`, `(55) 12-34`).
+ */
+export function customerMatches(customer: CustomerData, search: string): boolean {
+  const text = normalize(search);
+  const digits = /^[\d\s().+-]+$/.test(text) ? text.replace(/\D/g, '') : '';
+  return (
+    !text ||
+    normalize(`${customer.name} ${customer.email}`).includes(text) ||
+    (!!digits && customer.phone.includes(digits))
+  );
 }
 
 export function isEmail(text: string): boolean {

@@ -10,7 +10,7 @@ import { BackLink } from '../../ui/back-link';
 import { IconButton } from '../../ui/icon-button';
 import { Router, RouterLink } from '@angular/router';
 import { CategoriesService } from '../../categories/categories.service';
-import { phoneText } from '../../customers/customer';
+import { CustomerPicker } from '../../customers/customer-picker/customer-picker';
 import { CustomersService } from '../../customers/customers.service';
 import { Submission } from '../../data/submission';
 import { valueText } from '../../discounts/discount';
@@ -44,6 +44,7 @@ import { Can } from '../../users/access';
   selector: 'app-new-sale',
   imports: [
     Can,
+    CustomerPicker,
     EmptyState,
     SearchInput,
     BackLink,
@@ -106,7 +107,6 @@ export class NewSale {
     ),
   );
   protected readonly noCustomer = NO_CUSTOMER;
-  protected readonly phoneText = phoneText;
 
   protected readonly discounts = computed(() =>
     this.discountsService

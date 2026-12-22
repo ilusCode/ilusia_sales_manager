@@ -5,6 +5,14 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The customer of a new sale is searched by typing.** «Cliente» in «Nueva venta» is now a field:
+  typing part of the name, email or phone lists up to 8 customers that match, without minding
+  capitals or accents, picked with a click or with the arrows and Enter. The list floats over the
+  page, and the chosen customer shows on two lines, the whole name and the phone below; pressing it
+  searches another. The cross, or erasing the text, leaves the sale to «Público en general».
+
 ## [1.11.0] - 2026-12-21
 
 ### Changed

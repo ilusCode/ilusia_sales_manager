@@ -9,10 +9,9 @@ import { Submission } from '../../data/submission';
 import { Pagination } from '../../pagination/pagination';
 import { Paginator } from '../../pagination/paginator';
 import { RowLink } from '../../row-link';
-import { normalize } from '../../text';
 import { balance, sum } from '../../sales/sale';
 import { SalesService } from '../../sales/sales.service';
-import { Customer, phoneText } from '../customer';
+import { Customer, customerMatches, phoneText } from '../customer';
 import { CustomersService } from '../customers.service';
 import { Can } from '../../users/access';
 
@@ -39,19 +38,11 @@ export class CustomerList {
 
   protected readonly customers = this.service.customers;
   protected readonly search = signal('');
-  protected readonly filtered = computed(() => {
-    const text = normalize(this.search());
-    // Finds the phone even if it is typed with spaces or dashes.
-    const digits = /^[\d\s().+-]+$/.test(text) ? text.replace(/\D/g, '') : '';
-    return this.customers()
-      .filter(
-        (c) =>
-          !text ||
-          normalize(`${c.name} ${c.email}`).includes(text) ||
-          (digits && c.phone.includes(digits)),
-      )
-      .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
-  });
+  protected readonly filtered = computed(() =>
+    this.customers()
+      .filter((c) => customerMatches(c, this.search()))
+      .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true })),
+  );
   protected readonly paginator = new Paginator(this.filtered, () => this.search());
   protected readonly phoneText = phoneText;
 

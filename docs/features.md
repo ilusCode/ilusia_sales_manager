@@ -103,7 +103,7 @@ flowchart TD
   B --> C{"Is any available?<br/>(stock − reserved)"}
   C -- No --> B
   C -- Yes --> D["Added to the cart<br/>(+/− for the quantity)"]
-  D --> E["Choose the customer<br/>(or «Público en general», walk-in)"]
+  D --> E["Search the customer by name,<br/>email or phone<br/>(or «Público en general», walk-in)"]
   E --> F["Choose a current discount (optional)"]
   F --> G{"Payment method"}
   G -- "Cash" --> H["Enter what was received:<br/>the change is calculated"]
@@ -117,6 +117,12 @@ flowchart TD
   K --> L(["PDF receipt,<br/>and WhatsApp if it is owed"])
 ```
 
+- **Customer:** typing part of the name, email or phone in «Cliente» lists up to 8 customers that
+  match, without minding capitals or accents («maria» finds «María»). One is picked with a click,
+  or with the arrows and Enter; Escape closes the list, which floats over the page so the panel
+  does not cut it. The chosen customer shows as a card of two lines, the whole name and the phone
+  below; pressing it searches another, with that customer first in the list, tinted and ticked. The cross removes the customer, and so does erasing the
+  text, which leaves the sale to «Público en general».
 - **Scanning:** with a barcode scanner, the product is added without touching the search field. A
   scanner "types" very fast and ends with Enter; that is how the app tells it apart. It looks up
   the barcode or the SKU.

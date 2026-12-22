@@ -1,7 +1,7 @@
 /** Serves the built app: its files, and `index.html` for any of its screens. */
 import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, resolve, sep } from 'node:path';
+import { basename, extname, join, normalize, resolve, sep } from 'node:path';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -20,8 +20,16 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-/** The build names these with a hash of their content, so they never change. */
-const HASHED = /-[A-Z0-9]{8,}\.(js|css)$/;
+/**
+ * The build names these with a hash of their content, so they never change. The hash mixes
+ * upper and lower case, digits, `_` and `-` (`chunk-BG0apVG-.js`, `main-TMC2EH3Z.js`).
+ */
+const HASHED = /^(chunk|main|polyfills|styles)-[\w-]{8,}\.(js|css)$/;
+
+/** How long the browser may keep `file`: a year if its name changes with it, else ask each time. */
+export function cacheControl(file) {
+  return HASHED.test(basename(file)) ? 'public, max-age=31536000, immutable' : 'no-cache';
+}
 
 /**
  * The file a path refers to inside `folder`, or `index.html` if it is one of the app's screens;
@@ -79,8 +87,7 @@ export async function serveFile(folder, pathname, request, response) {
   response.writeHead(200, {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Content-Length': content.length,
-    // Everything else is checked every time, so updates arrive.
-    'Cache-Control': HASHED.test(file) ? 'public, max-age=31536000, immutable' : 'no-cache',
+    'Cache-Control': cacheControl(file),
   });
   response.end(request.method === 'HEAD' ? undefined : content);
 }

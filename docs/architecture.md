@@ -226,6 +226,10 @@ built app, without `ng serve`: see [Running it on the server](deployment.md).
   screen's styles to the page. They also ask the browser to keep using HTTPS for the store's name
   for a year (`Strict-Transport-Security`), not to be shown inside other pages, not to guess file
   types and not to tell other sites where the person came from.
+- The browser keeps for a year only the build's scripts and styles whose name carries a hash of
+  their content (`main-…`, `polyfills-…`, `styles-…`, `chunk-…`), so a new build always has new
+  names; it checks every other file, `index.html` included, each time
+  ([static.mjs](../server/static.mjs)).
 - It checks the shape of the changes before saving them.
 - The files and backups APIs check no session, so they need to know a request comes from this
   service: it sends the `INTERNAL_API_KEY` secret of Infisical in `X-Internal-Key` with every

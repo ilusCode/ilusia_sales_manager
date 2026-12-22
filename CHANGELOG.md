@@ -5,6 +5,14 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The app's parts are kept by the browser again.** Only the parts whose name was all capitals
+  and digits were kept; the others, most of the app, were fetched again on every visit, since
+  their names also carry lower case, `_` or `-`. Now every script and style named after its
+  content is kept, so screens open faster; anything else is still checked each time, so updates
+  keep arriving.
+
 ## [1.11.0] - 2026-12-21
 
 ### Changed

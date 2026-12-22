@@ -4,7 +4,32 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
-import { contentSecurityPolicy, findFile } from './static.mjs';
+import { cacheControl, contentSecurityPolicy, findFile } from './static.mjs';
+
+test('lets the browser keep only the files whose name changes with their content', () => {
+  const keep = 'public, max-age=31536000, immutable';
+  for (const file of [
+    '/app/main-TMC2EH3Z.js',
+    '/app/styles-GG2RCPNO.css',
+    '/app/polyfills-AB12CD34.js',
+    '/app/chunk-BG0apVG-.js',
+    '/app/chunk-CD_05Mjp.js',
+    '/app/chunk-ckns1N_A.js',
+  ]) {
+    assert.equal(cacheControl(file), keep, file);
+  }
+  for (const file of [
+    '/app/index.html',
+    '/app/logo.webp',
+    '/app/favicon.ico',
+    '/app/main.js',
+    '/app/receipt-template.js',
+    '/app/chunk-short.js',
+    '/app/chunk-ABCDEFGH.js.map',
+  ]) {
+    assert.equal(cacheControl(file), 'no-cache', file);
+  }
+});
 
 test('serves the app files and its screens, and nothing outside its folder', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'static-'));

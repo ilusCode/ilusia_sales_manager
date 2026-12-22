@@ -101,6 +101,11 @@
       "text": "Envía el comprobante por otra app, como WhatsApp o el correo, donde se puede."
     },
     {
+      "icon": "search",
+      "title": "Buscar",
+      "text": "Marca un campo donde puedes escribir para encontrar algo, como el cliente de una venta o de un pedido."
+    },
+    {
       "icon": "barcode",
       "title": "Código de barras",
       "text": "En los buscadores, puedes escanear el código. En el inventario, descarga las etiquetas para imprimir."

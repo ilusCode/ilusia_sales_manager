@@ -197,11 +197,6 @@ const PARTS = [
       text-align: center;
     }
 
-    .neutral {
-      background: var(--background);
-      color: var(--text-muted);
-    }
-
     .tile {
       display: grid;
       place-items: center;

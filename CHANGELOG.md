@@ -12,7 +12,8 @@ follow [Semantic Versioning](https://semver.org/).
   pago», «Por preparar», «Agotado» or «Corte hecho»), what is done in each section and the words of
   the app (folio, anticipo, apartado, existencia and disponible…). Buttons at the top jump to each
   part, and a search field finds any entry. An employee sees only what belongs to the sections they
-  may reach, and the buttons that change things only where they may change them.
+  may reach, and the buttons that change things only where they may change them. It also explains
+  the magnifier of the search fields, such as the customer's.
 
 ### Changed
 
@@ -21,6 +22,11 @@ follow [Semantic Versioning](https://semver.org/).
   capitals or accents, picked with a click or with the arrows and Enter. The list floats over the
   page, and the chosen customer shows on two lines, the whole name and the phone below; pressing it
   searches another. The cross, or erasing the text, leaves the sale to «Público en general».
+- **The customer of an order is searched the same way.** «Cliente» in «Nuevo pedido» and when
+  changing an order is now the same search field as in «Nueva venta», with «Elige un cliente» until
+  one is chosen. A customer removed after ordering is still shown in their order.
+- **«Entregado» is grey on the order page too,** as in the orders list: finished, nothing left to
+  do. Green stays for «Listo para entregar», which needs someone to act.
 
 ### Fixed
 

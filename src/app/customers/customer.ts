@@ -40,12 +40,15 @@ export function phoneText(phone: string): string {
  * Whether the customer's name or email holds `search`, ignoring case and accents, or their phone
  * holds its digits, however they are typed (`55 1234`, `(55) 12-34`).
  */
-export function customerMatches(customer: CustomerData, search: string): boolean {
+export function customerMatches(
+  customer: Pick<CustomerData, 'name' | 'phone'> & { email?: string },
+  search: string,
+): boolean {
   const text = normalize(search);
   const digits = /^[\d\s().+-]+$/.test(text) ? text.replace(/\D/g, '') : '';
   return (
     !text ||
-    normalize(`${customer.name} ${customer.email}`).includes(text) ||
+    normalize(`${customer.name} ${customer.email ?? ''}`).includes(text) ||
     (!!digits && customer.phone.includes(digits))
   );
 }

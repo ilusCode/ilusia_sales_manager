@@ -9,7 +9,7 @@ import { BackLink } from '../../ui/back-link';
 import { IconButton } from '../../ui/icon-button';
 import { Router, RouterLink } from '@angular/router';
 import { CategoriesService } from '../../categories/categories.service';
-import { phoneText } from '../../customers/customer';
+import { CustomerPicker } from '../../customers/customer-picker/customer-picker';
 import { CustomersService } from '../../customers/customers.service';
 import { Submission } from '../../data/submission';
 import { DiscountsService } from '../../discounts/discounts.service';
@@ -36,6 +36,7 @@ const byName = (a: { name: string }, b: { name: string }) =>
   selector: 'app-order-form',
   imports: [
     Can,
+    CustomerPicker,
     EmptyState,
     SearchInput,
     BackLink,
@@ -103,7 +104,6 @@ export class OrderForm implements OnInit {
     const ended = original && !current.some((d) => d.id === original.id);
     return [...current, ...(ended ? [original] : [])].sort(byName);
   });
-  protected readonly phoneText = phoneText;
 
   protected readonly paymentMethods = Object.entries(PAYMENT_METHODS) as [PaymentMethod, string][];
   protected readonly items = computed(() => countItems(this.draft.lines().filter((l) => !l.error)));

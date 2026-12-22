@@ -16,7 +16,11 @@ stores everything in MongoDB. The screens are in Spanish.
   sellers and best customers, in Excel or printed.
 - **Customers**, **discounts**, daily **cash cut**, change **history** and automatic **backups**.
 - **Users and passwords,** with administrator and employee roles, and for each employee what they
-  may see or change in each section. The history shows who made each change.
+  may see or change in each section. The history shows who made each change. Each person has
+  **«Mi perfil»** (their data and what they may do) at `/profile`.
+- **Customer search** in new sales and orders: typing part of the name, email or phone.
+- **Help** («Ayuda») at `/help`: what each icon, label, section and word of the app means, with a
+  search, showing each person only what they may see.
 
 ## Getting started
 

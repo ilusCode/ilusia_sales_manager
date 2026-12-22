@@ -27,11 +27,6 @@ dd {
 
 .badge {
   margin-right: 0.5rem;
-
-  &.neutral {
-    background: var(--background);
-    color: var(--text-muted);
-  }
 }
 
 .canceled {

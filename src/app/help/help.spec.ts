@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Api } from '../data/api';
 import { open, TestApi } from '../data/test-api';
 import { TestScreen } from '../data/test-screen';
-import { noPermissions } from '../users/permissions';
+import { noPermissions, SECTIONS } from '../users/permissions';
 import { User } from '../users/user';
 import { ICONS, SECTIONS_HELP, STATES, WORDS } from './help-content';
 import { HelpPage } from './help';
@@ -20,6 +20,20 @@ describe('HelpPage', () => {
       t.textContent!.trim(),
     );
   }
+
+  it('names only icons, colours and sections that exist', async () => {
+    const audiences = new Set([...Object.keys(SECTIONS), 'users']);
+    const looks = new Set(['warning', 'info', 'success', 'danger', 'neutral']);
+    for (const e of [...ICONS, ...STATES, ...SECTIONS_HELP, ...WORDS]) {
+      expect(e.title && e.text, e.title).toBeTruthy();
+      if (e.audience) expect(audiences.has(e.audience), e.title).toBe(true);
+    }
+    for (const e of STATES) expect(looks.has(e.look), e.title).toBe(true);
+    const screen = await TestScreen.open(HelpPage);
+    for (const path of screen.element.querySelectorAll('app-icon path')) {
+      expect(path.getAttribute('d')).toBeTruthy();
+    }
+  });
 
   it('shows an administrator all four parts, with every entry', async () => {
     const screen = await TestScreen.open(HelpPage);

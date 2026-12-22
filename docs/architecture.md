@@ -348,7 +348,10 @@ sequenceDiagram
   the sign-in screen again. The `/users` route is guarded for administrators
   ([users.routes.ts](../src/app/users/users.routes.ts)). `/profile` («Mi perfil») is open to
   anyone signed in; its «Cambiar contraseña» opens the app's one password dialog through
-  `PasswordPrompt` ([password-dialog.ts](../src/app/users/password-dialog.ts)).
+  `PasswordPrompt` ([password-dialog.ts](../src/app/users/password-dialog.ts)). `/help` («Ayuda») is
+  open to anyone signed in too; it shows each person only the entries of the sections they may see,
+  and the buttons that need «Modificar» only to who has it
+  ([help-content.ts](../src/app/help/help-content.ts)).
 - The first administrator is created with [users-cli.mjs](../server/users-cli.mjs)
   (`npm run users -- add`), which talks to MongoDB directly.
 
@@ -394,6 +397,7 @@ flowchart TB
     backups["backups/"]
     login["login/<br/>Sign-in screen"]
     users["users/<br/>Users, own profile and password"]
+    help["help/<br/>Help page"]
   end
   subgraph Shared["Shared pieces"]
     direction LR

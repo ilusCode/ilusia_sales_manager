@@ -5,13 +5,15 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
+### Added
 
-- **The app's parts are kept by the browser again.** Only the parts whose name was all capitals
-  and digits were kept; the others, most of the app, were fetched again on every visit, since
-  their names also carry lower case, `_` or `-`. Now every script and style named after its
-  content is kept, so screens open faster; anything else is still checked each time, so updates
-  keep arriving.
+- **A help page, «Ayuda», at `/help`.** The **?** next to the name, or «Ayuda» in «Más» on the
+  phone, opens it. It explains each icon button, each label as it looks (such as «Pendiente de
+  pago», «Por preparar», «Agotado» or «Corte hecho»), what is done in each section and the words of
+  the app (folio, anticipo, apartado, existencia and disponible…). Buttons at the top jump to each
+  part, and a search field finds any entry. An employee sees only what belongs to the sections they
+  may reach, and the buttons that change things only where they may change them.
+
 ### Changed
 
 - **The customer of a new sale is searched by typing.** «Cliente» in «Nueva venta» is now a field:
@@ -19,6 +21,14 @@ follow [Semantic Versioning](https://semver.org/).
   capitals or accents, picked with a click or with the arrows and Enter. The list floats over the
   page, and the chosen customer shows on two lines, the whole name and the phone below; pressing it
   searches another. The cross, or erasing the text, leaves the sale to «Público en general».
+
+### Fixed
+
+- **The app's parts are kept by the browser again.** Only the parts whose name was all capitals
+  and digits were kept; the others, most of the app, were fetched again on every visit, since
+  their names also carry lower case, `_` or `-`. Now every script and style named after its
+  content is kept, so screens open faster; anything else is still checked each time, so updates
+  keep arriving.
 
 ## [1.11.0] - 2026-12-21
 

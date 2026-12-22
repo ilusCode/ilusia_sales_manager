@@ -351,7 +351,8 @@ sequenceDiagram
   `PasswordPrompt` ([password-dialog.ts](../src/app/users/password-dialog.ts)). `/help` («Ayuda») is
   open to anyone signed in too; it shows each person only the entries of the sections they may see,
   and the buttons that need «Modificar» only to who has it
-  ([help-content.ts](../src/app/help/help-content.ts)).
+  ([help-content.json](../src/app/help/help-content.json), typed in
+  [help-content.ts](../src/app/help/help-content.ts)).
 - The first administrator is created with [users-cli.mjs](../server/users-cli.mjs)
   (`npm run users -- add`), which talks to MongoDB directly.
 

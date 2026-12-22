@@ -461,7 +461,9 @@ Buttons at the top jump to each part, and the search field finds any entry by it
 without minding capitals or accents. An employee sees only what belongs to the sections they may
 reach, and the buttons that change things only where they have «Modificar»; only administrators see
 «Usuarios» and «Restaurar». The texts live in
-`src/app/help/help-content.ts`; a new icon, label or section of the app gets its entry there.
+`src/app/help/help-content.json`, as data, so that Sonar does not count their repeated shape as
+duplicated code; a new icon, label or section of the app gets its entry there, and a test checks
+that each one names an icon, a colour and a section that exist.
 
 ## Formats shared by every screen
 

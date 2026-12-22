@@ -169,7 +169,7 @@ describe('NewSale', () => {
     await screen.press('Florero');
     await screen.choose('Pendiente de pago');
     expect(checkout().disabled).toBe(true);
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     expect(checkout().textContent).toContain('Dejar pendiente $100.00');
     await screen.write(cash, '100');
     expect(checkout().disabled).toBe(true);
@@ -192,7 +192,7 @@ describe('NewSale', () => {
   it('splits what is left owed into monthly payments that add up to it', async () => {
     const { screen, charge, sales, ana } = await prepare();
     await screen.press('Florero');
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     await screen.choose('Pendiente de pago');
     await screen.write('#due-date', '2026-12-31');
     await screen.write('#installments', '3');
@@ -213,7 +213,7 @@ describe('NewSale', () => {
     await screen.choose('Entregar una parte después');
     expect(screen.field(`[id="handed-${mug.id}"]`).value).toBe('5');
     expect(checkout().disabled).toBe(true);
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     await screen.write(`[id="handed-${mug.id}"]`, '2');
     await screen.write('#delivery-date', '2026-12-14');
     expect(checkout().disabled).toBe(true);
@@ -230,7 +230,7 @@ describe('NewSale', () => {
     const { screen, charge, sales, orders, vase, ana } = await prepare();
     await screen.press('Florero');
     await screen.press('Florero');
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     await screen.choose('Entregar una parte después');
     await screen.write(`[id="handed-${vase.id}"]`, '1');
     await screen.choose('Pendiente de pago');

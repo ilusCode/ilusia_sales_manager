@@ -23,11 +23,6 @@ import { cashDifference, DayCut } from './cash-cut';
       padding: 0.3rem;
       vertical-align: middle;
     }
-
-    .neutral {
-      background: var(--background);
-      color: var(--text-muted);
-    }
   `,
 })
 export class CashStatus {

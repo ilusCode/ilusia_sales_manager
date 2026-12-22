@@ -5,6 +5,39 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-22
+
+### Added
+
+- **A help page, «Ayuda», at `/help`.** The **?** next to the name, or «Ayuda» in «Más» on the
+  phone, opens it. It explains each icon button, each label as it looks (such as «Pendiente de
+  pago», «Por preparar», «Agotado» or «Corte hecho»), what is done in each section and the words of
+  the app (folio, anticipo, apartado, existencia and disponible…). Buttons at the top jump to each
+  part, and a search field finds any entry. An employee sees only what belongs to the sections they
+  may reach, and the buttons that change things only where they may change them. It also explains
+  the magnifier of the search fields, such as the customer's.
+
+### Changed
+
+- **The customer of a new sale is searched by typing.** «Cliente» in «Nueva venta» is now a field:
+  typing part of the name, email or phone lists up to 8 customers that match, without minding
+  capitals or accents, picked with a click or with the arrows and Enter. The list floats over the
+  page, and the chosen customer shows on two lines, the whole name and the phone below; pressing it
+  searches another. The cross, or erasing the text, leaves the sale to «Público en general».
+- **The customer of an order is searched the same way.** «Cliente» in «Nuevo pedido» and when
+  changing an order is now the same search field as in «Nueva venta», with «Elige un cliente» until
+  one is chosen. A customer removed after ordering is still shown in their order.
+- **«Entregado» is grey on the order page too,** as in the orders list: finished, nothing left to
+  do. Green stays for «Listo para entregar», which needs someone to act.
+
+### Fixed
+
+- **The app's parts are kept by the browser again.** Only the parts whose name was all capitals
+  and digits were kept; the others, most of the app, were fetched again on every visit, since
+  their names also carry lower case, `_` or `-`. Now every script and style named after its
+  content is kept, so screens open faster; anything else is still checked each time, so updates
+  keep arriving.
+
 ## [1.11.0] - 2026-12-21
 
 ### Changed
@@ -483,6 +516,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.12.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.12.0
 [1.11.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.11.0
 [1.10.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.10.0
 [1.9.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.9.0

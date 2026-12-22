@@ -226,6 +226,10 @@ built app, without `ng serve`: see [Running it on the server](deployment.md).
   screen's styles to the page. They also ask the browser to keep using HTTPS for the store's name
   for a year (`Strict-Transport-Security`), not to be shown inside other pages, not to guess file
   types and not to tell other sites where the person came from.
+- The browser keeps for a year only the build's scripts and styles whose name carries a hash of
+  their content (`main-…`, `polyfills-…`, `styles-…`, `chunk-…`), so a new build always has new
+  names; it checks every other file, `index.html` included, each time
+  ([static.mjs](../server/static.mjs)).
 - It checks the shape of the changes before saving them.
 - The files and backups APIs check no session, so they need to know a request comes from this
   service: it sends the `INTERNAL_API_KEY` secret of Infisical in `X-Internal-Key` with every
@@ -344,7 +348,11 @@ sequenceDiagram
   the sign-in screen again. The `/users` route is guarded for administrators
   ([users.routes.ts](../src/app/users/users.routes.ts)). `/profile` («Mi perfil») is open to
   anyone signed in; its «Cambiar contraseña» opens the app's one password dialog through
-  `PasswordPrompt` ([password-dialog.ts](../src/app/users/password-dialog.ts)).
+  `PasswordPrompt` ([password-dialog.ts](../src/app/users/password-dialog.ts)). `/help` («Ayuda») is
+  open to anyone signed in too; it shows each person only the entries of the sections they may see,
+  and the buttons that need «Modificar» only to who has it
+  ([help-content.json](../src/app/help/help-content.json), typed in
+  [help-content.ts](../src/app/help/help-content.ts)).
 - The first administrator is created with [users-cli.mjs](../server/users-cli.mjs)
   (`npm run users -- add`), which talks to MongoDB directly.
 
@@ -382,7 +390,7 @@ flowchart TB
     orders["orders/<br/>Orders and reserved stock"]
     inventory["inventory/<br/>Products, labels"]
     purchases["purchases/<br/>Purchases and shopping list"]
-    customers["customers/"]
+    customers["customers/<br/>Customers and the search to pick one"]
     discounts["discounts/"]
     cash["cash/<br/>Cash cut and expenses"]
     reports["reports/<br/>Reports by period"]
@@ -390,6 +398,7 @@ flowchart TB
     backups["backups/"]
     login["login/<br/>Sign-in screen"]
     users["users/<br/>Users, own profile and password"]
+    help["help/<br/>Help page"]
   end
   subgraph Shared["Shared pieces"]
     direction LR

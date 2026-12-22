@@ -26,12 +26,6 @@ const ICONS: Record<OrderStatus, IconName> = {
       ><app-icon [name]="icon()"
     /></span>
   `,
-  styles: `
-    .neutral {
-      background: var(--background);
-      color: var(--text-muted);
-    }
-  `,
 })
 export class OrderStatusBadge {
   readonly order = input.required<Order>();

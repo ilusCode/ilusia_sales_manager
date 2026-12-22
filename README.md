@@ -3,7 +3,7 @@
 Sales, orders, inventory and cash system for the store. It runs in the browser, on the computer or the phone, and
 stores everything in MongoDB. The screens are in Spanish.
 
-**Version 1.11.0**: see [CHANGELOG.md](CHANGELOG.md).
+**Version 1.12.0**: see [CHANGELOG.md](CHANGELOG.md).
 
 ## What it does
 
@@ -16,7 +16,11 @@ stores everything in MongoDB. The screens are in Spanish.
   sellers and best customers, in Excel or printed.
 - **Customers**, **discounts**, daily **cash cut**, change **history** and automatic **backups**.
 - **Users and passwords,** with administrator and employee roles, and for each employee what they
-  may see or change in each section. The history shows who made each change.
+  may see or change in each section. The history shows who made each change. Each person has
+  **«Mi perfil»** (their data and what they may do) at `/profile`.
+- **Customer search** in new sales and orders: typing part of the name, email or phone.
+- **Help** («Ayuda») at `/help`: what each icon, label, section and word of the app means, with a
+  search, showing each person only what they may see.
 
 ## Getting started
 

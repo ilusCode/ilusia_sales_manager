@@ -67,6 +67,17 @@ export class TestScreen<T> {
     await this.settle();
   }
 
+  /** Types `text` in a search field, such as the customer's, and picks the option that has it. */
+  async pick(selector: string, text: string): Promise<void> {
+    await this.write(selector, text);
+    const option = [...this.element.querySelectorAll<HTMLElement>('[role="option"]')].find((o) =>
+      textOf(o).includes(text),
+    );
+    if (!option) throw new Error(`«${text}» is not listed.`);
+    option.click();
+    await this.settle();
+  }
+
   /** Ticks or unticks the option with that text. */
   async choose(text: string): Promise<void> {
     const label = [...this.element.querySelectorAll('label')].find((l) => textOf(l) === text);

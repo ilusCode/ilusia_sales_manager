@@ -58,7 +58,7 @@ describe('OrderForm', () => {
     await screen.write(quantity, '3');
     expect(screen.text('.missing')).toContain('hay que conseguir 2');
     expect(screen.button('Registrar pedido').disabled).toBe(true);
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     await screen.write('#delivery-date', '2026-12-20');
     await screen.write('#delivery-time', '17:30');
     await screen.write('#notes', ' Azul ');
@@ -85,7 +85,7 @@ describe('OrderForm', () => {
     const { orders, ana } = await prepare();
     const screen = await TestScreen.open(OrderForm);
     await screen.press('Taza');
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     await screen.write('#deposit', '20.01');
     expect(screen.errors()).toEqual(['No puede ser más que el total.']);
     expect(screen.button('Registrar pedido').disabled).toBe(true);
@@ -104,7 +104,7 @@ describe('OrderForm', () => {
     const { orders, ana } = await prepare();
     const screen = await TestScreen.open(OrderForm);
     await screen.press('Taza');
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     await screen.write('#delivery-date', '2026-12-14');
     expect(screen.errors()).toEqual(['Elige hoy o un día posterior.']);
     expect(screen.button('Registrar pedido').disabled).toBe(true);
@@ -120,6 +120,25 @@ describe('OrderForm', () => {
     await screen.press('Registrar pedido');
     expect(orders.orders()[0].deliveryDate).toBeUndefined();
     expect(orders.orders()[0].deliveryTime).toBeUndefined();
+  });
+
+  it('shows the customer of an order being changed, and lets another one be chosen', async () => {
+    const { change, orders } = await prepare();
+    const bea = await TestBed.inject(CustomersService).add({
+      name: 'Bea',
+      phone: '',
+      email: '',
+      address: '',
+    });
+    const { screen, order } = await change();
+    const card = screen.element.querySelector<HTMLButtonElement>('button#customer')!;
+    expect(card.textContent!.trim()).toBe('Ana');
+    card.click();
+    await screen.settle();
+    await screen.pick('#customer', 'Bea');
+    await screen.press('Guardar cambios');
+    expect(order().customer.id).toBe(bea.id);
+    expect(orders.get(order().id)!.customer.name).toBe('Bea');
   });
 
   it('changes an order and keeps the price that was agreed on', async () => {
@@ -185,7 +204,7 @@ describe('OrderForm', () => {
     const { orders, ana, navigate } = await prepare();
     const screen = await TestScreen.open(OrderForm);
     await screen.press('Taza');
-    await screen.write('#customer', ana.id);
+    await screen.pick('#customer', ana.name);
     api.offline = true;
     await screen.press('Registrar pedido');
     expect(screen.errors()[0]).toContain('No se pudo registrar el pedido');

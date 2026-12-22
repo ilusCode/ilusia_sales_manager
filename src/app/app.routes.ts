@@ -68,6 +68,12 @@ export const routes: Routes = [
     title: 'Mi perfil | Ilusia',
     loadComponent: () => import('./users/profile/profile').then((m) => m.ProfilePage),
   },
+  // Anyone signed in: what each thing of the app means.
+  {
+    path: 'help',
+    title: 'Ayuda | Ilusia',
+    loadComponent: () => import('./help/help').then((m) => m.HelpPage),
+  },
   // Without access to the inventory, the guard sends them to the home page.
   { path: '**', redirectTo: 'inventory' },
 ];

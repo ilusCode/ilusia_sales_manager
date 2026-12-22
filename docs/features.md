@@ -6,7 +6,8 @@ quoted as they appear, «like this», with the English meaning next to them.
 The top menu has: Ventas (sales), Pedidos (orders), Inventario (inventory), Clientes (customers),
 Descuentos (discounts), Caja (cash), Reportes (reports), Historial (history) and Respaldos (backups), and
 for administrators Usuarios (users). The bell on the right gathers the alerts. Next to it are the
-name and role of who is signed in, a key to change one's own password and a button to sign out.
+name and role of who is signed in, a **?** that opens the help, a key to change one's own password
+and a button to sign out.
 Clicking the name opens «Mi perfil», its own page at `/profile`: the name, the user, the role and the sections they may reach,
 each with what they may do in it (an employee sees only those; an administrator, that they may do
 everything), with a button to change the password. On the phone the name
@@ -20,8 +21,8 @@ of this moves on devices set to reduce motion.
 
 On a phone (screens up to 48rem wide) the menu moves to tabs at the bottom: Inicio (home), Ventas,
 Pedidos, Inventario and «Más» (more), which opens a sheet with the other sections and, under them,
-who is signed in (touching the name opens «Mi perfil») with «Contraseña» (password) and «Salir»
-(sign out). Tables become
+who is signed in (touching the name opens «Mi perfil») with «Ayuda» (help), «Contraseña» (password)
+and «Salir» (sign out). Tables become
 cards, with each value under its column name, and dialogs open from the bottom of the screen.
 
 ### Keeping the app up to date
@@ -103,7 +104,7 @@ flowchart TD
   B --> C{"Is any available?<br/>(stock − reserved)"}
   C -- No --> B
   C -- Yes --> D["Added to the cart<br/>(+/− for the quantity)"]
-  D --> E["Choose the customer<br/>(or «Público en general», walk-in)"]
+  D --> E["Search the customer by name,<br/>email or phone<br/>(or «Público en general», walk-in)"]
   E --> F["Choose a current discount (optional)"]
   F --> G{"Payment method"}
   G -- "Cash" --> H["Enter what was received:<br/>the change is calculated"]
@@ -117,6 +118,12 @@ flowchart TD
   K --> L(["PDF receipt,<br/>and WhatsApp if it is owed"])
 ```
 
+- **Customer:** typing part of the name, email or phone in «Cliente» lists up to 8 customers that
+  match, without minding capitals or accents («maria» finds «María»). One is picked with a click,
+  or with the arrows and Enter; Escape closes the list, which floats over the page so the panel
+  does not cut it. The chosen customer shows as a card of two lines, the whole name and the phone
+  below; pressing it searches another, with that customer first in the list, tinted and ticked. The cross removes the customer, and so does erasing the
+  text, which leaves the sale to «Público en general».
 - **Scanning:** with a barcode scanner, the product is added without touching the search field. A
   scanner "types" very fast and ends with Enter; that is how the app tells it apart. It looks up
   the barcode or the SKU.
@@ -171,7 +178,9 @@ overdue. The bell warns about sales overdue or due today.
 
 ## Orders
 
-An order is what a customer asks for, to be delivered later. Its folio is `P-0001`.
+An order is what a customer asks for, to be delivered later. Its folio is `P-0001`. Its customer is
+chosen with the same search field as in a new sale (see [Making a sale](#making-a-sale)), which says
+«Elige un cliente» (choose a customer) until one is chosen, since an order always has one.
 
 ```mermaid
 stateDiagram-v2
@@ -439,11 +448,33 @@ Technical details are in [Architecture › Backups](architecture.md#backups).
   notifications.
 - **Menu badges:** how many items need attention in Sales and in Orders.
 
+## Help
+
+«Ayuda» (help), at `/help`, explains in four parts what each thing of the app means:
+
+- **«Íconos»:** each icon button, drawn as in the app, and what it does.
+- **«Estados y etiquetas»** (states and labels): each label as it looks, with its colour, such as
+  «Pendiente de pago», «Por preparar», «Agotado», «Vigente» or «Corte hecho», and what it means.
+- **«Secciones»:** what is done in each section of the menu, with its tile.
+- **«Palabras»** (words): the terms of the app, such as folio, «Público en general», anticipo,
+  apartado, existencia and disponible, SKU or corte de caja.
+
+Buttons at the top jump to each part, and the search field finds any entry by its name or meaning,
+without minding capitals or accents. An employee sees only what belongs to the sections they may
+reach, and the buttons that change things only where they have «Modificar»; only administrators see
+«Usuarios» and «Restaurar». The texts live in
+`src/app/help/help-content.json`, as data, so that Sonar does not count their repeated shape as
+duplicated code; a new icon, label or section of the app gets its entry there, and a test checks
+that each one names an icon, a colour and a section that exist.
+
 ## Formats shared by every screen
 
 - Action buttons are icons with a tooltip; "New" is just a **+**.
 - Dialogs close with the **X** at the top right, or with Esc.
 - Clicking anywhere on a row opens its detail.
+- Labels share their colours: green for what is fine or ready, blue for what is under way, amber
+  for what needs a look, red for what is late or out of stock, and grey for what is finished, such
+  as a delivered order.
 - Folios look like a blue label: `V-` sales, `P-` orders, `E-` purchases, `D-` discounts.
 - Product names break at 40 characters per line.
 - The buttons column is titled «Funciones».

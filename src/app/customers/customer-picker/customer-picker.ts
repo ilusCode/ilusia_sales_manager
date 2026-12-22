@@ -14,6 +14,9 @@ import { Icon } from '../../icon';
 import { IconButton } from '../../ui/icon-button';
 import { Customer, customerMatches, phoneText } from '../customer';
 
+/** Who can be chosen: a customer, or one kept in an order after being removed, without an email. */
+export type CustomerChoice = Pick<Customer, 'id' | 'name' | 'phone'> & { email?: string };
+
 /** At most this many matches are listed; typing more narrows them down. */
 export const MAX_MATCHES = 8;
 
@@ -256,7 +259,7 @@ export function placeList(field: DOMRect, width: number, height: number): Place 
 export class CustomerPicker {
   readonly inputId = input.required<string>();
   /** Everyone who can be chosen, in the order they are listed. */
-  readonly customers = input.required<readonly Customer[]>();
+  readonly customers = input.required<readonly CustomerChoice[]>();
   /** The chosen customer's id, or empty for none. */
   readonly value = model('');
   /** Shown in the empty field, such as «Sin cliente». */
@@ -360,7 +363,7 @@ export class CustomerPicker {
   }
 
   /** Chosen, the field turns into their card, which keeps the focus. */
-  protected pick(customer: Customer): void {
+  protected pick(customer: CustomerChoice): void {
     this.value.set(customer.id);
     this.close();
     this.editing.set(false);

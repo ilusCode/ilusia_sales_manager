@@ -117,6 +117,15 @@ describe('OrderDetail', () => {
     expect(() => screen.button('Quitar el anticipo de $25.00')).toThrow();
   });
 
+  it('shows a delivered order in grey, as finished, like the list does', async () => {
+    const { screen, orders, productId, id } = await prepare();
+    await orders.deliver(id, { paymentMethod: 'cash', lines: [{ productId, quantity: 3 }] });
+    await screen.settle();
+    const badge = screen.element.querySelector('h1 .badge')!;
+    expect(badge.textContent!.trim()).toBe('Entregado');
+    expect(badge.className).toContain('neutral');
+  });
+
   it('only shows what can be done to who may change orders', async () => {
     const { screen } = await prepare();
     expect(screen.button('Cancelar pedido').disabled).toBe(false);

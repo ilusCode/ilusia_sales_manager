@@ -178,7 +178,9 @@ overdue. The bell warns about sales overdue or due today.
 
 ## Orders
 
-An order is what a customer asks for, to be delivered later. Its folio is `P-0001`.
+An order is what a customer asks for, to be delivered later. Its folio is `P-0001`. Its customer is
+chosen with the same search field as in a new sale (see [Making a sale](#making-a-sale)), which says
+«Elige un cliente» (choose a customer) until one is chosen, since an order always has one.
 
 ```mermaid
 stateDiagram-v2
@@ -470,6 +472,9 @@ that each one names an icon, a colour and a section that exist.
 - Action buttons are icons with a tooltip; "New" is just a **+**.
 - Dialogs close with the **X** at the top right, or with Esc.
 - Clicking anywhere on a row opens its detail.
+- Labels share their colours: green for what is fine or ready, blue for what is under way, amber
+  for what needs a look, red for what is late or out of stock, and grey for what is finished, such
+  as a delivered order.
 - Folios look like a blue label: `V-` sales, `P-` orders, `E-` purchases, `D-` discounts.
 - Product names break at 40 characters per line.
 - The buttons column is titled «Funciones».

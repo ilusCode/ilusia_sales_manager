@@ -76,17 +76,12 @@
       <div>
         <label class="title" for="customer">Cliente</label>
         <div class="with-button">
-          <select #customer id="customer" (change)="draft.customerId.set(customer.value)">
-            <option value="" [selected]="!draft.customer()">Elige un cliente</option>
-            @for (c of customers(); track c.id) {
-              <option [value]="c.id" [selected]="c.id === draft.customerId()">
-                {{ c.name }}
-                @if (c.phone) {
-                  · {{ phoneText(c.phone) }}
-                }
-              </option>
-            }
-          </select>
+          <app-customer-picker
+            inputId="customer"
+            [customers]="customers()"
+            [(value)]="draft.customerId"
+            noneText="Elige un cliente"
+          />
           @if (!id()) {
             <a
               *appCan="'customers'"

@@ -7,7 +7,7 @@
       @if (o.cancellation) {
         <span class="badge">Cancelado</span>
       } @else if (o.delivery) {
-        <span class="badge success">Entregado</span>
+        <span class="badge neutral">Entregado</span>
       } @else if (o.readyAt) {
         <span class="badge success">Listo para entregar</span>
       } @else if (o.deliveries?.length) {

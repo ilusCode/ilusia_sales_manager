@@ -325,6 +325,12 @@ select {
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
   }
+
+  // Finished, nothing to do: such as a delivered order.
+  &.neutral {
+    background: var(--background);
+    color: var(--text-muted);
+  }
 }
 
 dialog {

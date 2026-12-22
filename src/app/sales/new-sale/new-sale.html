@@ -72,17 +72,12 @@
     <div>
       <label class="title" for="customer">Cliente</label>
       <div class="with-button">
-        <select #customer id="customer" (change)="cart.customerId.set(customer.value)">
-          <option value="" [selected]="!cart.customer()">{{ noCustomer }}</option>
-          @for (c of customers(); track c.id) {
-            <option [value]="c.id" [selected]="c.id === cart.customerId()">
-              {{ c.name }}
-              @if (c.phone) {
-                · {{ phoneText(c.phone) }}
-              }
-            </option>
-          }
-        </select>
+        <app-customer-picker
+          inputId="customer"
+          [customers]="customers()"
+          [(value)]="cart.customerId"
+          [noneText]="noCustomer"
+        />
         <a
           *appCan="'customers'"
           appIconButton

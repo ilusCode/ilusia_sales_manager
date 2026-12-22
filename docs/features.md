@@ -6,7 +6,8 @@ quoted as they appear, «like this», with the English meaning next to them.
 The top menu has: Ventas (sales), Pedidos (orders), Inventario (inventory), Clientes (customers),
 Descuentos (discounts), Caja (cash), Reportes (reports), Historial (history) and Respaldos (backups), and
 for administrators Usuarios (users). The bell on the right gathers the alerts. Next to it are the
-name and role of who is signed in, a key to change one's own password and a button to sign out.
+name and role of who is signed in, a **?** that opens the help, a key to change one's own password
+and a button to sign out.
 Clicking the name opens «Mi perfil», its own page at `/profile`: the name, the user, the role and the sections they may reach,
 each with what they may do in it (an employee sees only those; an administrator, that they may do
 everything), with a button to change the password. On the phone the name
@@ -20,8 +21,8 @@ of this moves on devices set to reduce motion.
 
 On a phone (screens up to 48rem wide) the menu moves to tabs at the bottom: Inicio (home), Ventas,
 Pedidos, Inventario and «Más» (more), which opens a sheet with the other sections and, under them,
-who is signed in (touching the name opens «Mi perfil») with «Contraseña» (password) and «Salir»
-(sign out). Tables become
+who is signed in (touching the name opens «Mi perfil») with «Ayuda» (help), «Contraseña» (password)
+and «Salir» (sign out). Tables become
 cards, with each value under its column name, and dialogs open from the bottom of the screen.
 
 ### Keeping the app up to date
@@ -444,6 +445,23 @@ Technical details are in [Architecture › Backups](architecture.md#backups).
   contact. Who did not answer comes back when their next reminder is due. It also shows the recent
   notifications.
 - **Menu badges:** how many items need attention in Sales and in Orders.
+
+## Help
+
+«Ayuda» (help), at `/help`, explains in four parts what each thing of the app means:
+
+- **«Íconos»:** each icon button, drawn as in the app, and what it does.
+- **«Estados y etiquetas»** (states and labels): each label as it looks, with its colour, such as
+  «Pendiente de pago», «Por preparar», «Agotado», «Vigente» or «Corte hecho», and what it means.
+- **«Secciones»:** what is done in each section of the menu, with its tile.
+- **«Palabras»** (words): the terms of the app, such as folio, «Público en general», anticipo,
+  apartado, existencia and disponible, SKU or corte de caja.
+
+Buttons at the top jump to each part, and the search field finds any entry by its name or meaning,
+without minding capitals or accents. An employee sees only what belongs to the sections they may
+reach, and the buttons that change things only where they have «Modificar»; only administrators see
+«Usuarios» and «Restaurar». The texts live in
+`src/app/help/help-content.ts`; a new icon, label or section of the app gets its entry there.
 
 ## Formats shared by every screen
 

@@ -219,6 +219,16 @@ describe('App', () => {
     expect(screen.text('dialog[open]')).toContain('Contraseña actual');
   });
 
+  it('links the help, on the computer and in «Más»', async () => {
+    const screen = await TestScreen.open(App);
+    const help = () =>
+      [...screen.element.querySelectorAll('a')].filter((a) => a.getAttribute('href') === '/help');
+    expect(help().map((a) => a.getAttribute('aria-label'))).toEqual(['Ayuda']);
+    await screen.press('Más');
+    expect(help().length).toBe(2);
+    expect(help()[1].textContent!.trim()).toBe('Ayuda');
+  });
+
   it('links the name to the profile, on the computer and in «Más»', async () => {
     const screen = await TestScreen.open(App);
     expect(screen.element.querySelector('a.who')?.getAttribute('href')).toBe('/profile');
@@ -304,6 +314,7 @@ describe('the routes', () => {
       ['/users', 'Usuarios'],
       ['/users/new', 'Nuevo usuario'],
       ['/profile', 'Mi perfil'],
+      ['/help', 'Ayuda'],
     ]) {
       await harness.navigateByUrl(url);
       harness.detectChanges();

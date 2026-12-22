@@ -23,6 +23,17 @@ describe('NewSale', () => {
   const cash = '[aria-label="Cantidad en Efectivo"]';
   const card = '[aria-label="Cantidad en Tarjeta"]';
 
+  /** Searches the customer by name and picks them from the list. */
+  async function pickCustomer(screen: TestScreen<NewSale>, name: string) {
+    await screen.write('#customer', name);
+    const option = [...screen.element.querySelectorAll<HTMLElement>('[role="option"]')].find((o) =>
+      o.textContent?.includes(name),
+    );
+    if (!option) throw new Error(`«${name}» is not listed.`);
+    option.click();
+    await screen.settle();
+  }
+
   /** With 5 mugs of $19.90, 2 vases of $100 and a customer. */
   async function prepare() {
     const inventory = TestBed.inject(InventoryService);
@@ -169,7 +180,7 @@ describe('NewSale', () => {
     await screen.press('Florero');
     await screen.choose('Pendiente de pago');
     expect(checkout().disabled).toBe(true);
-    await screen.write('#customer', ana.id);
+    await pickCustomer(screen, ana.name);
     expect(checkout().textContent).toContain('Dejar pendiente $100.00');
     await screen.write(cash, '100');
     expect(checkout().disabled).toBe(true);
@@ -192,7 +203,7 @@ describe('NewSale', () => {
   it('splits what is left owed into monthly payments that add up to it', async () => {
     const { screen, charge, sales, ana } = await prepare();
     await screen.press('Florero');
-    await screen.write('#customer', ana.id);
+    await pickCustomer(screen, ana.name);
     await screen.choose('Pendiente de pago');
     await screen.write('#due-date', '2026-12-31');
     await screen.write('#installments', '3');
@@ -213,7 +224,7 @@ describe('NewSale', () => {
     await screen.choose('Entregar una parte después');
     expect(screen.field(`[id="handed-${mug.id}"]`).value).toBe('5');
     expect(checkout().disabled).toBe(true);
-    await screen.write('#customer', ana.id);
+    await pickCustomer(screen, ana.name);
     await screen.write(`[id="handed-${mug.id}"]`, '2');
     await screen.write('#delivery-date', '2026-12-14');
     expect(checkout().disabled).toBe(true);
@@ -230,7 +241,7 @@ describe('NewSale', () => {
     const { screen, charge, sales, orders, vase, ana } = await prepare();
     await screen.press('Florero');
     await screen.press('Florero');
-    await screen.write('#customer', ana.id);
+    await pickCustomer(screen, ana.name);
     await screen.choose('Entregar una parte después');
     await screen.write(`[id="handed-${vase.id}"]`, '1');
     await screen.choose('Pendiente de pago');

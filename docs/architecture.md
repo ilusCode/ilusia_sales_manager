@@ -382,7 +382,7 @@ flowchart TB
     orders["orders/<br/>Orders and reserved stock"]
     inventory["inventory/<br/>Products, labels"]
     purchases["purchases/<br/>Purchases and shopping list"]
-    customers["customers/"]
+    customers["customers/<br/>Customers and the search to pick one"]
     discounts["discounts/"]
     cash["cash/<br/>Cash cut and expenses"]
     reports["reports/<br/>Reports by period"]

@@ -22,12 +22,14 @@ import { InventoryService } from '../inventory.service';
 import { Labels } from '../labels/labels';
 import { hasLowStock, searchText } from '../product';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 type Column = 'name' | 'sku' | 'category' | 'price' | 'stock';
 
 @Component({
   selector: 'app-product-list',
   imports: [
+    HelpLink,
     Can,
     EmptyState,
     SearchInput,

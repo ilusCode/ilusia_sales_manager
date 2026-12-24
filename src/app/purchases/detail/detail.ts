@@ -17,10 +17,12 @@ import { amount, countItems } from '../../sales/sale';
 import { PurchaseLine } from '../purchase';
 import { PurchasesService } from '../purchases.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-purchase-detail',
   imports: [
+    HelpLink,
     Can,
     Dialog,
     BackLink,

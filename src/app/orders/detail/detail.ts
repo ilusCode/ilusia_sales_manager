@@ -48,10 +48,12 @@ import { orderTicket } from '../order-ticket';
 import { OrdersService } from '../orders.service';
 import { RecordContact } from '../record-contact/record-contact';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-order-detail',
   imports: [
+    HelpLink,
     Can,
     Dialog,
     BackLink,

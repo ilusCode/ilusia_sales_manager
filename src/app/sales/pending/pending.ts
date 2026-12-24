@@ -22,10 +22,12 @@ import { amountPaid, balance, sum, Sale } from '../sale';
 import { dueDay, nextInstallment } from '../installments';
 import { SalesService } from '../sales.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-pending-sales',
   imports: [
+    HelpLink,
     Can,
     SummaryItem,
     EmptyState,

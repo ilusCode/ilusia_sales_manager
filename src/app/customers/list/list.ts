@@ -14,10 +14,12 @@ import { SalesService } from '../../sales/sales.service';
 import { Customer, customerMatches, phoneText } from '../customer';
 import { CustomersService } from '../customers.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-customer-list',
   imports: [
+    HelpLink,
     Can,
     EmptyState,
     Dialog,

@@ -17,10 +17,12 @@ import { Today } from '../../today.service';
 import { Purchase } from '../purchase';
 import { PurchasesService } from '../purchases.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-purchase-list',
   imports: [
+    HelpLink,
     Can,
     SummaryItem,
     EmptyState,

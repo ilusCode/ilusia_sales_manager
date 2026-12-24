@@ -47,6 +47,22 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+// The «?» after the title of a page, which opens the help of its section.
+app-help-link {
+  display: inline-flex;
+  margin-left: 0.15rem;
+  font-size: 1rem;
+  vertical-align: middle;
+
+  .icon-button {
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
 a {
   color: var(--accent);
 }

@@ -30,12 +30,14 @@ import { NotificationsService } from '../../notifications/notifications.service'
 import { InventoryService } from '../inventory.service';
 import { isBarcode, ProductChanges, ProductInput } from '../product';
 import { StockWarning } from '../stock-warning/stock-warning';
+import { HelpLink } from '../../help/help-link';
 
 const notBlank = Validators.pattern(/\S/);
 
 @Component({
   selector: 'app-product-form',
   imports: [
+    HelpLink,
     BackLink,
     IconButton,
     CreateCategory,

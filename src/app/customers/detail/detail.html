@@ -2,7 +2,7 @@
 
 @if (customer(); as c) {
   <div class="page-header">
-    <h1>{{ c.name }}</h1>
+    <h1>{{ c.name }}<app-help-link /></h1>
     <div class="buttons">
       <app-reminder-link [sales]="pending()" [bordered]="true" />
       <a

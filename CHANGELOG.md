@@ -5,6 +5,8 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-24
+
 ### Added
 
 - **A «?» next to the title of each page** of the sections (Ventas, Pedidos, Inventario, Clientes,
@@ -523,6 +525,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.13.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.13.0
 [1.12.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.12.0
 [1.11.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.11.0
 [1.10.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.10.0

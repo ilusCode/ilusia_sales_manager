@@ -14,10 +14,12 @@ import { InventoryService } from '../inventory.service';
 import { Labels } from '../labels/labels';
 import { hasLowStock } from '../product';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-product-detail',
   imports: [
+    HelpLink,
     Can,
     BackLink,
     IconButton,

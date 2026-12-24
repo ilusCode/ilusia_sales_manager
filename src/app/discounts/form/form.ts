@@ -19,6 +19,7 @@ import {
   DISCOUNT_TYPES,
 } from '../discount';
 import { DiscountsService } from '../discounts.service';
+import { HelpLink } from '../../help/help-link';
 
 const MAX = 999_999_999;
 
@@ -29,7 +30,7 @@ const FIELDS: Field[] = ['name', 'value', 'category', 'products', 'minPurchase',
 
 @Component({
   selector: 'app-discount-form',
-  imports: [SearchInput, BackLink, DecimalPipe, ReactiveFormsModule, RouterLink],
+  imports: [HelpLink, SearchInput, BackLink, DecimalPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './form.html',
   styleUrl: './form.scss',
 })

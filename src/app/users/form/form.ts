@@ -13,13 +13,14 @@ import {
   SECTIONS,
 } from '../permissions';
 import { MIN_PASSWORD, Role, ROLES, User, USERNAME, UserChanges } from '../user';
+import { HelpLink } from '../../help/help-link';
 
 type Field = 'name' | 'username' | 'password' | 'repeat';
 
 /** Adds a user, or changes the name, role, permissions or password of one. */
 @Component({
   selector: 'app-user-form',
-  imports: [BackLink, RouterLink],
+  imports: [HelpLink, BackLink, RouterLink],
   templateUrl: './form.html',
   styleUrl: './form.scss',
 })

@@ -14,10 +14,12 @@ import { normalize } from '../../text';
 import { Discount, status, STATUSES, scopeText, valueText, validityText } from '../discount';
 import { DiscountsService } from '../discounts.service';
 import { Access, Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-discount-list',
   imports: [
+    HelpLink,
     Can,
     EmptyState,
     Dialog,

@@ -2,7 +2,7 @@
 
 @if (product(); as p) {
   <div class="page-header">
-    <h1><app-product-name [name]="p.name" /></h1>
+    <h1><app-product-name [name]="p.name" /><app-help-link /></h1>
     <div class="actions">
       <button
         appIconButton

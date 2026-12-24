@@ -24,6 +24,7 @@ import {
 } from './report';
 import { BUCKET_NAMES, bucketLabel, periodText, RECEIVED, reportTables } from './report-tables';
 import { SalesChart } from './sales-chart';
+import { HelpLink } from '../help/help-link';
 
 /** How many rows are shown of the best-selling products and of the best customers. */
 const TOP_PRODUCTS = 10;
@@ -36,6 +37,7 @@ const TOP_CUSTOMERS = 5;
 @Component({
   selector: 'app-reports',
   imports: [
+    HelpLink,
     CurrencyPipe,
     DatePipe,
     DecimalPipe,

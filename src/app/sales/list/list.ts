@@ -29,10 +29,12 @@ import {
 } from '../sale';
 import { SalesService } from '../sales.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-sale-list',
   imports: [
+    HelpLink,
     Can,
     SummaryItem,
     EmptyState,

@@ -352,7 +352,10 @@ sequenceDiagram
   open to anyone signed in too; it shows each person only the entries of the sections they may see,
   and the buttons that need «Modificar» only to who has it
   ([help-content.json](../src/app/help/help-content.json), typed in
-  [help-content.ts](../src/app/help/help-content.ts)).
+  [help-content.ts](../src/app/help/help-content.ts)). With `?section=orders` (bound to the page's
+  `section` input) it shows only the entries of that section; `HelpLink`
+  ([help-link.ts](../src/app/help/help-link.ts)), the «?» after the `<h1>` of each section page,
+  finds the section in the first part of the page's address and links there.
 - The first administrator is created with [users-cli.mjs](../server/users-cli.mjs)
   (`npm run users -- add`), which talks to MongoDB directly.
 

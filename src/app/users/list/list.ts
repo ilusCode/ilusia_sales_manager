@@ -7,11 +7,12 @@ import { RowLink } from '../../row-link';
 import { EmptyState } from '../../ui/empty-state';
 import { IconButton } from '../../ui/icon-button';
 import { ROLES, User } from '../user';
+import { HelpLink } from '../../help/help-link';
 
 /** The people who can sign in, for the administrators. */
 @Component({
   selector: 'app-user-list',
-  imports: [EmptyState, Icon, IconButton, RouterLink, RowLink],
+  imports: [HelpLink, EmptyState, Icon, IconButton, RouterLink, RowLink],
   templateUrl: './list.html',
   styleUrl: './list.scss',
 })

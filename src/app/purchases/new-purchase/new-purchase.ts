@@ -21,10 +21,12 @@ import { countItems } from '../../sales/sale';
 import { normalize } from '../../text';
 import { PurchaseDraft } from '../purchase-draft.service';
 import { PurchasesService } from '../purchases.service';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-new-purchase',
   imports: [
+    HelpLink,
     EmptyState,
     SearchInput,
     BackLink,

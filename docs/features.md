@@ -459,6 +459,11 @@ Technical details are in [Architecture › Backups](architecture.md#backups).
 - **«Palabras»** (words): the terms of the app, such as folio, «Público en general», anticipo,
   apartado, existencia and disponible, SKU or corte de caja.
 
+The **?** next to the title of each page of a section, in its lists, details and forms, opens the
+help with only what belongs to that section, titled «Ayuda de Pedidos», «Ayuda de Caja» and so on:
+its icons, labels, words and the section itself. «Ver toda la ayuda» shows all of it again. The home
+page, «Mi perfil» and the help itself have no «?»; the **?** of the header opens all of the help.
+
 Buttons at the top jump to each part, and the search field finds any entry by its name or meaning,
 without minding capitals or accents. An employee sees only what belongs to the sections they may
 reach, and the buttons that change things only where they have «Modificar»; only administrators see

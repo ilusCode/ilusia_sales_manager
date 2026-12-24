@@ -5,7 +5,7 @@
   <p>No hay ningún descuento con esta dirección.</p>
 } @else {
   <div class="page-header">
-    <h1>{{ id() ? 'Modificar descuento' : 'Nuevo descuento' }}</h1>
+    <h1>{{ id() ? 'Modificar descuento' : 'Nuevo descuento' }}<app-help-link /></h1>
   </div>
 
   <form class="panel" [formGroup]="form" (ngSubmit)="save()" novalidate>

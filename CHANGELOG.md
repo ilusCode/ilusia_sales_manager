@@ -5,6 +5,13 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **A «?» next to the title of each page** of the sections (Ventas, Pedidos, Inventario, Clientes,
+  Descuentos, Caja, Reportes, Historial, Respaldos and Usuarios, in their lists, details and forms).
+  It opens the help with only what belongs to that section, such as the states of the orders in
+  Pedidos, under «Ayuda de Pedidos»; «Ver toda la ayuda» shows all of it again.
+
 ## [1.12.0] - 2026-12-22
 
 ### Added

@@ -9,6 +9,7 @@ import { OrderDraft } from '../../orders/order-draft.service';
 import { CartService } from '../../sales/cart.service';
 import { CustomerData, isEmail, parsePhone, phoneText } from '../customer';
 import { CustomersService } from '../customers.service';
+import { HelpLink } from '../../help/help-link';
 
 type Field = keyof CustomerData;
 
@@ -24,7 +25,7 @@ const ORIGINS: Record<string, { link: string; text: string }> = {
 
 @Component({
   selector: 'app-customer-form',
-  imports: [BackLink, ReactiveFormsModule, RouterLink],
+  imports: [HelpLink, BackLink, ReactiveFormsModule, RouterLink],
   templateUrl: './form.html',
   styleUrl: './form.scss',
 })

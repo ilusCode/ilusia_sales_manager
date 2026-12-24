@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../data/api';
 import { Icon } from '../icon';
 import { normalize } from '../text';
@@ -6,6 +7,7 @@ import { EmptyState } from '../ui/empty-state';
 import { SearchInput } from '../ui/search-input';
 import { Access } from '../users/access';
 import { HelpEntry, ICONS, SECTIONS_HELP, STATES, WORDS } from './help-content';
+import { helpAudience, helpName } from './help-link';
 
 /** The four parts of the page, in order, for the links at the top. */
 const PARTS = [
@@ -17,14 +19,18 @@ const PARTS = [
 
 /**
  * «Ayuda», at /help: what each icon, label, section and word of the app means. Each person sees
- * only what belongs to the sections they may reach, and the search finds any of it.
+ * only what belongs to the sections they may reach, and the search finds any of it. With
+ * `?section=orders`, as the «?» of each page opens it, only what belongs to that section.
  */
 @Component({
   selector: 'app-help',
-  imports: [EmptyState, Icon, SearchInput],
+  imports: [EmptyState, Icon, RouterLink, SearchInput],
   template: `
     <div class="page-header">
-      <h1>Ayuda</h1>
+      <h1>{{ only() ? 'Ayuda de ' + onlyName() : 'Ayuda' }}</h1>
+      @if (only()) {
+        <a class="button secondary" routerLink="/help">Ver toda la ayuda</a>
+      }
     </div>
     <div class="tools">
       <input appSearch [(query)]="search" placeholder="Buscar en la ayuda" />
@@ -226,6 +232,14 @@ export class HelpPage {
   private readonly access = inject(Access);
   private readonly user = inject(Api).user;
 
+  /** From the address: the section whose help alone is shown, if it is one. */
+  readonly section = input<string>();
+  protected readonly only = computed(() => helpAudience(`/${this.section() ?? ''}`));
+  protected readonly onlyName = computed(() => {
+    const only = this.only();
+    return only ? helpName(only) : '';
+  });
+
   protected readonly search = signal('');
 
   protected readonly icons = computed(() => this.shown(ICONS));
@@ -244,11 +258,18 @@ export class HelpPage {
     document.getElementById(id)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
   }
 
-  /** What this person may see of `entries`, and of that, what matches the search. */
+  /**
+   * What this person may see of `entries`, of the section asked for if there is one, and of that,
+   * what matches the search.
+   */
   private shown<T extends HelpEntry>(entries: readonly T[]): T[] {
     const text = normalize(this.search());
+    const only = this.only();
     return entries.filter(
-      (e) => this.mayRead(e) && (!text || normalize(`${e.title} ${e.text}`).includes(text)),
+      (e) =>
+        this.mayRead(e) &&
+        (!only || e.audience === only) &&
+        (!text || normalize(`${e.title} ${e.text}`).includes(text)),
     );
   }
 

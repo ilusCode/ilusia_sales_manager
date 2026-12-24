@@ -108,4 +108,26 @@ describe('HelpPage', () => {
     await screen.press('Palabras');
     expect(scroll).toHaveBeenCalled();
   });
+
+  it('shows only the help of the section the «?» of a page asks for', async () => {
+    const screen = await TestScreen.open(HelpPage, { section: 'orders' });
+    expect(screen.text('h1')).toBe('Ayuda de Pedidos');
+    expect(titles(screen, 'sections')).toEqual(['Pedidos']);
+    const states = titles(screen, 'states');
+    expect(states).toContain('Por preparar');
+    expect(states).not.toContain('Vencida');
+    expect(titles(screen, 'icons')).toContain('Entregar');
+    expect(titles(screen, 'icons')).not.toContain('Nuevo');
+    expect(titles(screen, 'words')).toEqual(['Anticipo']);
+    const all = screen.element.querySelector<HTMLAnchorElement>('.page-header a')!;
+    expect(all.textContent!.trim()).toBe('Ver toda la ayuda');
+    expect(all.getAttribute('href')).toBe('/help');
+  });
+
+  it('shows all of the help for a section that does not exist', async () => {
+    const screen = await TestScreen.open(HelpPage, { section: 'nothing' });
+    expect(screen.text('h1')).toBe('Ayuda');
+    expect(titles(screen, 'sections')).toEqual(SECTIONS_HELP.map((s) => s.title));
+    expect(screen.element.querySelector('.page-header a')).toBeNull();
+  });
 });

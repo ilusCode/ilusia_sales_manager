@@ -27,6 +27,7 @@ import { isOpen } from '../order';
 import { OrderDraft } from '../order-draft.service';
 import { OrderInput, OrdersService } from '../orders.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 const byName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name, 'es', { numeric: true });
@@ -35,6 +36,7 @@ const byName = (a: { name: string }, b: { name: string }) =>
 @Component({
   selector: 'app-order-form',
   imports: [
+    HelpLink,
     Can,
     CustomerPicker,
     EmptyState,

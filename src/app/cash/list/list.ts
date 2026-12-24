@@ -16,10 +16,12 @@ import { CashStatus } from '../cash-status';
 import { cutTicket } from '../cut-ticket';
 import { CashService } from '../cash.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-cash-cut-list',
   imports: [
+    HelpLink,
     Can,
     SummaryItem,
     IconButton,

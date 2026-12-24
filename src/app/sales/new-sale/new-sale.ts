@@ -39,10 +39,12 @@ import { installmentPlan, MAX_INSTALLMENTS } from '../installments';
 import { SaleInput, SalesService } from '../sales.service';
 import { OrdersService } from '../../orders/orders.service';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-new-sale',
   imports: [
+    HelpLink,
     Can,
     CustomerPicker,
     EmptyState,

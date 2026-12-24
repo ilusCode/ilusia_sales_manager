@@ -18,10 +18,12 @@ import { OrdersService } from '../orders/orders.service';
 import { SalesService } from '../sales/sales.service';
 import { HistoryService } from './history.service';
 import { Change, PRODUCT_FIELDS, EntryType, ENTRY_TYPES } from './history-entry';
+import { HelpLink } from '../help/help-link';
 
 @Component({
   selector: 'app-history',
   imports: [
+    HelpLink,
     EmptyState,
     SearchInput,
     DatePipe,

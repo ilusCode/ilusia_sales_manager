@@ -14,10 +14,12 @@ import { cutTicket } from '../cut-ticket';
 import { CashService } from '../cash.service';
 import { CountCash } from '../count-cash/count-cash';
 import { Can } from '../../users/access';
+import { HelpLink } from '../../help/help-link';
 
 @Component({
   selector: 'app-cash-cut-detail',
   imports: [
+    HelpLink,
     Can,
     Dialog,
     BackLink,

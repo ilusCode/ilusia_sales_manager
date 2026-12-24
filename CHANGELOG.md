@@ -5,6 +5,12 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependencies:** Angular 22.3.4 (build and CLI 22.3.2), jsdom 31.3.0, prettier 3.10.3 and the
+  MongoDB driver 7.10.1, all patch or minor versions. The MongoDB driver 8, a major version, and
+  TypeScript 7, which Angular 22.3 does not support, are left for later.
+
 ## [1.13.0] - 2026-12-24
 
 ### Added

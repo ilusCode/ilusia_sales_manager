@@ -5,6 +5,14 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-24
+
+### Changed
+
+- **Dependencies:** Angular 22.3.4 (build and CLI 22.3.2), jsdom 31.3.0, prettier 3.10.3 and the
+  MongoDB driver 7.10.1, all patch or minor versions. The MongoDB driver 8, a major version, and
+  TypeScript 7, which Angular 22.3 does not support, are left for later.
+
 ## [1.13.0] - 2026-12-24
 
 ### Added
@@ -525,6 +533,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.13.1]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.13.1
 [1.13.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.13.0
 [1.12.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.12.0
 [1.11.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.11.0

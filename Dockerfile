@@ -4,7 +4,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npx ng build
+# The server publishes the app under /ilusia/ (see docs/deployment.md); `npm start` keeps `/`.
+ARG BASE_HREF=/ilusia/
+RUN npx ng build --base-href "$BASE_HREF"
 
 FROM node:24-alpine
 WORKDIR /app

@@ -5,6 +5,15 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **On the server, the app is at `/ilusia/`,** such as
+  `https://<server name>.<tailnet>.ts.net/ilusia/`, next to the server's other tools on the same
+  address. The old address, `/`, sends there. The image is built with `--base-href /ilusia/`
+  (`BASE_HREF` in the `Dockerfile`), the app asks for its service with relative paths (`api/...`),
+  and the service also takes `/ilusia` away from a path that still has it. `npm start` keeps the
+  app at `/`.
+
 ## [1.13.1] - 2026-12-24
 
 ### Changed

@@ -56,6 +56,19 @@ export function allowedHost(hostname) {
   );
 }
 
+/** The path the server publishes the app under (see docs/deployment.md). */
+export const BASE_PATH = '/ilusia';
+
+/**
+ * The path without `BASE_PATH` in front. `tailscale serve` already takes it away, but a request
+ * that reaches the service with it, such as one to `/` while the server is being changed over,
+ * still finds its file or route.
+ */
+export function withoutBasePath(pathname) {
+  if (pathname === BASE_PATH) return '/';
+  return pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : pathname;
+}
+
 /**
  * Service that connects the app to MongoDB. It listens on `host`, this computer by default; with
  * `staticFolder`, it also serves the built app, as on the server. With `filesApi`, the address of
@@ -363,7 +376,9 @@ export function startServer({
 
   const server = createServer(async (request, response) => {
     try {
-      const { hostname, pathname } = new URL(request.url, `http://${request.headers.host}`);
+      const url = new URL(request.url, `http://${request.headers.host}`);
+      const { hostname } = url;
+      const pathname = withoutBasePath(url.pathname);
       if (!allowedHost(hostname)) {
         return send(response, 403, { error: 'Not allowed.' });
       }

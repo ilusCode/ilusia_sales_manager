@@ -17,7 +17,14 @@ flowchart LR
   screens and its `/api`, on port 4300 of the server itself.
 - **It uses the server's network** (`network_mode: host`), so it reaches MongoDB and Infisical on
   `127.0.0.1`, and listens only on `127.0.0.1`. Nothing outside the server reaches it directly.
-- **`tailscale serve`** publishes it with HTTPS, only inside the Tailscale network.
+- **`tailscale serve`** publishes it with HTTPS, only inside the Tailscale network, under
+  `/ilusia/`. Other tools of the server can take other paths of the same address, and `/` only
+  sends to `/ilusia/`.
+- **Under `/ilusia/`:** the image is built with `--base-href /ilusia/` (the `BASE_HREF` build
+  argument of the `Dockerfile`), and the app asks for its service with relative paths
+  (`api/...`), so they go to `/ilusia/api/...`. `tailscale serve` takes `/ilusia` away before the
+  request reaches the container; the service takes it away too, if it is still there. `npm start`
+  keeps the app at `/`.
 - **Its settings** come from Infisical's API when it starts, with the server's own machine
   identity. Only that identity's keys are stored on the server.
 
@@ -68,13 +75,28 @@ The commands use `kiri`, the server's container engine; `docker` works the same.
    The log says `Configuración tomada de Infisical (dev, llave del servidor).` and
    `Conectado a MongoDB.`
 
-4. **Publish it in the Tailscale network:**
+4. **Publish it in the Tailscale network,** under `/ilusia`, and make `/` send there with a
+   page of its own. Put this `index.html` in a folder of its own, readable by `tailscaled`:
 
-   ```bash
-   sudo tailscale serve --bg --https=443 http://127.0.0.1:4300
+   ```html
+   <!doctype html>
+   <meta charset="utf-8" />
+   <title>Ilusia</title>
+   <meta http-equiv="refresh" content="0; url=/ilusia/" />
+   <script>
+     location.replace('/ilusia/' + location.search + location.hash);
+   </script>
+   <a href="/ilusia/">Ilusia</a>
    ```
 
-   It opens at `https://<server name>.<tailnet>.ts.net/`.
+   ```bash
+   sudo tailscale serve --bg --https=443 --set-path /ilusia http://127.0.0.1:4300
+   sudo tailscale serve --bg --https=443 <folder with the redirect page>
+   ```
+
+   It opens at `https://<server name>.<tailnet>.ts.net/ilusia/`; the old address, `/`, sends there.
+   To take a path away, `tailscale serve` may need it with its final slash, such as
+   `--set-path /ilusia/ off`.
 
 5. **The files API,** which keeps the photos. The app's `compose.yaml` sets
    `FILES_API_URL=http://127.0.0.1:4310`, so it must be running:

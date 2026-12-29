@@ -2,6 +2,10 @@ import { Injectable, signal } from '@angular/core';
 import type { Changes, AppData } from './data';
 import { NewUser, User, UserChanges, userError } from '../users/user';
 
+// The service's paths are relative (`api/...`, never `/api/...`): the browser resolves them
+// against the page's `<base href>`, so they reach the service both at `/` on this computer and
+// under `/ilusia/` on the server (see docs/deployment.md).
+
 const TIMEOUT_MS = 15_000;
 const LONG_TIMEOUT_MS = 120_000;
 
@@ -53,7 +57,7 @@ function connect(): void {
   notices?.close();
   if (!onNotice) return;
   const notify = onNotice;
-  const source = new EventSource('/api/events');
+  const source = new EventSource('api/events');
   notices = source;
   source.onmessage = (event) => notify(Number(event.data));
   // The service closes it when the session ends, such as when the user is turned off, and the
@@ -65,7 +69,7 @@ function connect(): void {
 
 /** Shows the sign-in screen if the session ended; a connection problem changes nothing. */
 async function checkSession(): Promise<void> {
-  const response = await fetch('/api/session').catch(() => undefined);
+  const response = await fetch('api/session').catch(() => undefined);
   if (response?.status === 401) {
     notices?.close();
     currentUser.set(null);
@@ -74,7 +78,7 @@ async function checkSession(): Promise<void> {
 
 /** Reads again who is signed in, with what they may do; a connection problem changes nothing. */
 async function refreshUser(): Promise<void> {
-  const response = await fetch('/api/session').catch(() => undefined);
+  const response = await fetch('api/session').catch(() => undefined);
   if (response?.ok) currentUser.set((await response.json()).user);
 }
 
@@ -103,7 +107,7 @@ export class Api {
 
   /** Who is signed in on this device, if anyone. */
   async session(): Promise<User | null> {
-    const response = await fetch('/api/session', { signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(
+    const response = await fetch('api/session', { signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(
       () => {
         throw new ConnectionError();
       },
@@ -121,7 +125,7 @@ export class Api {
 
   /** Fails with `WrongPassword` if the user name or the password is not right. */
   async login(username: string, password: string): Promise<User> {
-    const response = await fetch('/api/login', {
+    const response = await fetch('api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
@@ -140,22 +144,22 @@ export class Api {
   }
 
   async logout(): Promise<void> {
-    await post('/api/logout', {});
+    await post('api/logout', {});
     notices?.close();
     currentUser.set(null);
   }
 
   /** Changes one's own password; the other devices of this user are signed out. */
   async changePassword(current: string, password: string): Promise<void> {
-    await post('/api/password', { current, password });
+    await post('api/password', { current, password });
   }
 
   async users(): Promise<User[]> {
-    return (await send('/api/users')).json().then((body) => body.users);
+    return (await send('api/users')).json().then((body) => body.users);
   }
 
   async createUser(user: NewUser): Promise<User> {
-    return (await post('/api/users', user)).user;
+    return (await post('api/users', user)).user;
   }
 
   async updateUser(id: string, changes: UserChanges): Promise<User> {
@@ -164,35 +168,35 @@ export class Api {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(changes),
     };
-    return (await (await send(`/api/users/${encodeURIComponent(id)}`, options)).json()).user;
+    return (await (await send(`api/users/${encodeURIComponent(id)}`, options)).json()).user;
   }
 
   async read(): Promise<{ revision: number; data: AppData }> {
-    return (await send('/api/data')).json();
+    return (await send('api/data')).json();
   }
 
   /** Saves all the changes or none, and returns the new revision. */
   async save(revision: number, changes: Changes): Promise<number> {
-    return (await post('/api/changes', { revision, changes })).revision;
+    return (await post('api/changes', { revision, changes })).revision;
   }
 
   async backups(): Promise<BackupList> {
-    return (await send('/api/backups')).json();
+    return (await send('api/backups')).json();
   }
 
   /** Returns whether it was needed: nothing is done if there were no changes since the last one. */
   async createBackup(): Promise<boolean> {
-    return (await post('/api/backups', {}, LONG_TIMEOUT_MS)).created;
+    return (await post('api/backups', {}, LONG_TIMEOUT_MS)).created;
   }
 
   /** Leaves everything as it was in that backup; `listen` will report it. */
   async restoreBackup(id: string): Promise<void> {
-    await post('/api/restore', { id }, LONG_TIMEOUT_MS);
+    await post('api/restore', { id }, LONG_TIMEOUT_MS);
   }
 
   /** Saves an image and returns its id. */
   async upload(image: Blob): Promise<string> {
-    const response = await send('/api/files', {
+    const response = await send('api/files', {
       method: 'POST',
       headers: { 'Content-Type': image.type || 'image/jpeg' },
       body: image,
@@ -216,7 +220,7 @@ export class Api {
 }
 
 export function fileUrl(id: string): string {
-  return `/api/files/${id}`;
+  return `api/files/${id}`;
 }
 
 async function post(url: string, content: unknown, timeout?: number) {

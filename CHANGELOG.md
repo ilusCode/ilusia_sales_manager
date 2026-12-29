@@ -5,6 +5,17 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-29
+
+### Changed
+
+- **On the server, the app is at `/ilusia/`,** such as
+  `https://<server name>.<tailnet>.ts.net/ilusia/`, next to the server's other tools on the same
+  address. The old address, `/`, sends there. The image is built with `--base-href /ilusia/`
+  (`BASE_HREF` in the `Dockerfile`), the app asks for its service with relative paths (`api/...`),
+  and the service also takes `/ilusia` away from a path that still has it. `npm start` keeps the
+  app at `/`.
+
 ## [1.13.1] - 2026-12-24
 
 ### Changed
@@ -533,6 +544,7 @@ First complete version of Ilusia for the computer.
   search field, empty state, back link and summary figures.
 - Documentation of the architecture, features, data model and operation, with diagrams.
 
+[1.14.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.14.0
 [1.13.1]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.13.1
 [1.13.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.13.0
 [1.12.0]: https://github.com/ilusCode/ilusia_sales_manager/releases/tag/v1.12.0

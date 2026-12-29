@@ -22,7 +22,7 @@ describe('ImagesService', () => {
 
     await images.update(product, [photo(), photo()]);
     expect(images.of(product.id).map((i) => i.file)).toEqual(['file-1', 'file-2']);
-    expect(images.url(product.id)).toBe('/api/files/file-1');
+    expect(images.url(product.id)).toBe('api/files/file-1');
     expect(last()).toMatchObject({
       type: 'image',
       name: 'Taza',

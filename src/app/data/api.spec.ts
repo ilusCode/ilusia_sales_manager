@@ -92,7 +92,7 @@ describe('Api', () => {
     it('signs in with what was written', async () => {
       await signIn();
       expect(sent()).toEqual({
-        url: '/api/login',
+        url: 'api/login',
         method: 'POST',
         body: { username: 'ana', password: 'a password' },
       });
@@ -117,7 +117,7 @@ describe('Api', () => {
       await signIn();
       answer(200);
       await api.logout();
-      expect(sent().url).toBe('/api/logout');
+      expect(sent().url).toBe('api/logout');
       expect(api.user()).toBeNull();
       expect(Notices.last.readyState).toBe(Notices.CLOSED);
     });
@@ -127,25 +127,25 @@ describe('Api', () => {
     const users = [ana];
     answer(200, { users });
     expect(await api.users()).toEqual(users);
-    expect(sent().url).toBe('/api/users');
+    expect(sent().url).toBe('api/users');
 
     answer(201, { user: ana });
     const data = { username: 'ana', name: 'Ana', role: 'admin', password: 'a password' };
     expect(await api.createUser(data as Parameters<Api['createUser']>[0])).toEqual(ana);
-    expect(sent()).toEqual({ url: '/api/users', method: 'POST', body: data });
+    expect(sent()).toEqual({ url: 'api/users', method: 'POST', body: data });
 
     answer(200, { user: ana });
     expect(await api.updateUser('a/b', { active: false })).toEqual(ana);
-    expect(sent()).toEqual({ url: '/api/users/a%2Fb', method: 'PATCH', body: { active: false } });
+    expect(sent()).toEqual({ url: 'api/users/a%2Fb', method: 'PATCH', body: { active: false } });
 
     answer(200, { revision: 3, data: {} });
     expect(await api.read()).toEqual({ revision: 3, data: {} });
-    expect(sent().url).toBe('/api/data');
+    expect(sent().url).toBe('api/data');
 
     answer(200, { revision: 4 });
     expect(await api.save(3, {})).toBe(4);
     expect(sent()).toEqual({
-      url: '/api/changes',
+      url: 'api/changes',
       method: 'POST',
       body: { revision: 3, changes: {} },
     });
@@ -153,7 +153,7 @@ describe('Api', () => {
     answer(200, {});
     await api.changePassword('old', 'new');
     expect(sent()).toMatchObject({
-      url: '/api/password',
+      url: 'api/password',
       body: { current: 'old', password: 'new' },
     });
   });
@@ -164,10 +164,10 @@ describe('Api', () => {
     expect(await api.backups()).toEqual(list);
     answer(200, { created: false });
     expect(await api.createBackup()).toBe(false);
-    expect(sent()).toMatchObject({ url: '/api/backups', method: 'POST' });
+    expect(sent()).toMatchObject({ url: 'api/backups', method: 'POST' });
     answer(200, { revision: 1 });
     await api.restoreBackup('b1');
-    expect(sent()).toEqual({ url: '/api/restore', method: 'POST', body: { id: 'b1' } });
+    expect(sent()).toEqual({ url: 'api/restore', method: 'POST', body: { id: 'b1' } });
   });
 
   it('uploads an image as it is, with its type', async () => {
@@ -179,7 +179,7 @@ describe('Api', () => {
     answer(201, { id: 'f2' });
     await api.upload(new Blob(['x']));
     expect(fetch.mock.lastCall![1]!.headers).toEqual({ 'Content-Type': 'image/jpeg' });
-    expect(fileUrl('f1')).toBe('/api/files/f1');
+    expect(fileUrl('f1')).toBe('api/files/f1');
   });
 
   describe('when the service refuses', () => {
@@ -230,7 +230,7 @@ describe('Api', () => {
     it('reports each revision', () => {
       const onChange = vi.fn();
       api.listen(onChange);
-      expect(Notices.last.url).toBe('/api/events');
+      expect(Notices.last.url).toBe('api/events');
       Notices.last.onmessage!({ data: '7' });
       expect(onChange).toHaveBeenCalledWith(7);
     });

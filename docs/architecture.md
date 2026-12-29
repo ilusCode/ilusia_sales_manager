@@ -132,6 +132,10 @@ On start, the service deletes images no product has used for more than a day; wi
 
 All routes are in [server.mjs](../server/server.mjs).
 
+The app asks for these with relative paths (`api/...`), which the browser resolves against the
+page's `<base href>`: `/api/...` with `npm start`, and `/ilusia/api/...` on the server, where
+`tailscale serve` and the service take `/ilusia` away (see [deployment](deployment.md)).
+
 | Route                  | Purpose                                                                                         |
 | ---------------------- | ----------------------------------------------------------------------------------------------- |
 | `GET /api/data`        | All the data and the current revision.                                                          |
